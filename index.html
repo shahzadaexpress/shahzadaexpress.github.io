@@ -71,8 +71,9 @@ footer b{color:#fff}
 <div><label>Travel Date</label><input type="date" id="date"></div>
 <div><label>Your Name</label><input type="text" id="name" placeholder="Enter your name"></div>
 <div><label>Mobile Number</label><input type="tel" id="mobile" placeholder="03xx-xxxxxxx"></div>
-<div><label>Payment</label><select id="payment"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
+<div><label>Payment</label><select id="payment" onchange="showPayNumber()"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
 </div>
+<div id="payNumber" style="margin-top:10px;font-weight:800"></div>
 <label>Select Your Seats</label>
 <div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
 <div style="margin-top:8px;font-size:14px">⬜ Available &nbsp; 🟩 Selected &nbsp; 🟥 Booked</div>
@@ -259,6 +260,13 @@ async function cancelBooking(){
   document.getElementById('checkMsg').innerHTML=d.ok?'✅ Booking <b>'+d.booking.code+'</b> cancelled. Your seats are now free.':'❌ Booking not found. Check code and mobile number.';
   loadSeats();
 }
+function showPayNumber(){
+  const v=document.getElementById('payment').value;
+  const box=document.getElementById('payNumber');
+  if(v==='UPaisa')box.textContent='📱 UPaisa Number: 0337-2312248';
+  else if(v==='JazzCash'||v==='EasyPaisa')box.textContent='📱 '+v+' number will be shared on WhatsApp after booking.';
+  else box.textContent='';
+}
 loadSettings().then(loadSeats);
 async function book(){
   const route=document.getElementById('route').value;
@@ -282,7 +290,7 @@ async function book(){
     'Name: '+encodeURIComponent(b.name)+'%0A'+
     'Mobile: '+encodeURIComponent(b.mobile)+'%0A'+
     'Seats: '+b.seats.join(', ')+'%0A'+
-    'Payment: '+encodeURIComponent(b.payment)+'%0A'+
+    'Payment: '+encodeURIComponent(b.payment)+(b.payment==='UPaisa'?' (0337-2312248)':'')+'%0A'+
     'Status: '+b.status;
   window.open('https://wa.me/'+WA+'?text='+receipt,'_blank');
   selectedSeats.clear(); loadSeats();
