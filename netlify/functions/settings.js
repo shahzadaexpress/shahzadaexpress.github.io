@@ -65,7 +65,7 @@ exports.handler = async (event) => {
           date: String(body.date || '').slice(0, 20),
           name: String(body.name || '').slice(0, 60),
           mobile: String(body.mobile || '').replace(/[^0-9+]/g, '').slice(0, 15),
-          seats: Array.isArray(body.seats) ? body.seats.slice(0, 40).map(x => parseInt(x)).filter(x => x >= 1 && x <= 40) : [],
+          seats: Array.isArray(body.seats) ? body.seats.slice(0, 40).map(x => parseInt(x)).filter(x => x >= 20 && x <= 40) : [],
           fare: String(body.fare || '').slice(0, 30),
           payment: String(body.payment || 'Cash').slice(0, 30),
           status: 'Pending',
