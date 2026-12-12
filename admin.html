@@ -41,9 +41,14 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155
 <select id="bookingOpen"><option value="true">Open</option><option value="false">Closed</option></select>
 </div>
 <div class="card">
-<h3>Buses</h3>
-<div id="buses"></div>
-<button class="btn gray" onclick="addBus()">+ Add Bus</button>
+<h3>❄️ AC Buses</h3>
+<div id="acBuses"></div>
+<button class="btn gray" onclick="addBus('AC')">+ Add AC Bus</button>
+</div>
+<div class="card">
+<h3>🚌 Non-AC Buses</h3>
+<div id="nonacBuses"></div>
+<button class="btn gray" onclick="addBus('Non-AC')">+ Add Non-AC Bus</button>
 </div>
 <div class="card">
 <h3>🔑 Change Password</h3>
@@ -97,22 +102,26 @@ function fill(){
   renderBuses();
 }
 function renderBuses(){
-  const box=document.getElementById('buses');box.innerHTML='';
+  renderList('acBuses','AC');
+  renderList('nonacBuses','Non-AC');
+}
+function renderList(boxId,type){
+  const box=document.getElementById(boxId);box.innerHTML='';
   settings.buses.forEach((b,i)=>{
+    if(b.type!==type)return;
     const d=document.createElement('div');d.className='bus';
     d.innerHTML='<label>Route</label><input data-i="'+i+'" data-k="route" value="'+(b.route||'').replace(/"/g,'&quot;')+'">'+
-    '<div class="row"><div><label>Type</label><select data-i="'+i+'" data-k="type"><option'+(b.type==='AC'?' selected':'')+'>AC</option><option'+(b.type==='Non-AC'?' selected':'')+'>Non-AC</option></select></div>'+
-    '<div><label>Time</label><input data-i="'+i+'" data-k="time" value="'+(b.time||'').replace(/"/g,'&quot;')+'" placeholder="8:00 PM"></div>'+
+    '<div class="row"><div><label>Time</label><input data-i="'+i+'" data-k="time" value="'+(b.time||'').replace(/"/g,'&quot;')+'" placeholder="8:00 PM"></div>'+
     '<div><label>Fare (Rs.)</label><input data-i="'+i+'" data-k="fare" value="'+(b.fare||'').replace(/"/g,'&quot;')+'" placeholder="3500"></div></div>'+
     '<button class="btn red" onclick="delBus('+i+')">Delete Bus</button>';
     box.appendChild(d);
   });
-  box.querySelectorAll('input,select').forEach(el=>{
+  if(!box.children.length)box.innerHTML='<div class="msg">No '+type+' buses yet.</div>';
+  box.querySelectorAll('input').forEach(el=>{
     el.addEventListener('input',()=>{settings.buses[el.dataset.i][el.dataset.k]=el.value;});
-    el.addEventListener('change',()=>{settings.buses[el.dataset.i][el.dataset.k]=el.value;});
   });
 }
-function addBus(){settings.buses.push({route:'Karachi → ',type:'AC',time:'',fare:''});renderBuses();}
+function addBus(type){settings.buses.push({route:'Karachi → ',type:type||'AC',time:'',fare:''});renderBuses();}
 function delBus(i){settings.buses.splice(i,1);renderBuses();}
 async function save(){
   settings.siteName=document.getElementById('siteName').value;
