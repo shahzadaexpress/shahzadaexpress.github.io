@@ -28,7 +28,7 @@ select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #d1d5db
 .section h2{font-size:30px;margin:6px 0 16px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.10)}
-.card .img{height:120px;background:linear-gradient(135deg,#111827,#374151);color:#fff;display:flex;align-items:center;justify-content:center;font-size:54px}
+.card .img{height:190px;background:#111827 center 62%/cover no-repeat}
 .card .body{padding:18px}
 .route{font-size:21px;font-weight:900}
 .badge{display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:8px;vertical-align:middle}
@@ -95,6 +95,7 @@ footer b{color:#fff}
 <b>SHAHZADA EXPRESS</b> — Your journey, our responsibility<br>
 Powered by LEGEND WARRAICH
 </footer>
+<script src="bus.js"></script>
 <script>
 let WA='923711690374';
 async function loadSettings(){
@@ -105,7 +106,7 @@ async function loadSettings(){
     document.getElementById('tagline').textContent=settings.tagline;
     document.getElementById('announcement').textContent=settings.announcement||'';
     if(settings.whatsapp)WA=settings.whatsapp;
-    const card=b=>'<div class="card"><div class="img">🚌</div><div class="body"><div class="route">'+b.route+' <span class="badge'+(b.type==='AC'?'':' nonac')+'">'+b.type+'</span></div>'+
+    const card=b=>'<div class="card"><div class="img" style="background-image:url('+window.BUS_IMG+')"></div><div class="body"><div class="route">'+b.route+' <span class="badge'+(b.type==='AC'?'':' nonac')+'">'+b.type+'</span></div>'+
       '<div class="features">❄️ Air Conditioning<br>💺 Comfortable Seats<br>🕗 Departure: '+b.time+'</div>'+
       '<div class="fare">'+(b.fare?'PKR <b>'+b.fare+'</b>':'Fare will be confirmed at booking time')+'</div>'+
       '<a class="btn" href="#top" onclick="pickRoute(this)" data-route="'+b.route+' ('+b.type+', '+b.time+')">Book Now</a></div></div>';
