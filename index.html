@@ -54,6 +54,7 @@ footer b{color:#fff}
 <a class="adminbtn" style="background:#1f2937;color:#fff" href="#destinations">Destinations</a>
 <a class="adminbtn" style="background:#1f2937;color:#fff" href="#rating">Rating</a>
 <a class="adminbtn" style="background:#1f2937;color:#fff" href="#support">Support</a>
+<a class="adminbtn" style="background:#ef4444;color:#fff" href="#checkbooking">Cancel Seat</a>
 <a class="adminbtn" href="admin.html">🔐 Admin Panel</a>
 </nav>
 </div>
@@ -70,7 +71,7 @@ footer b{color:#fff}
 <div><label>Travel Date</label><input type="date" id="date"></div>
 <div><label>Your Name</label><input type="text" id="name" placeholder="Enter your name"></div>
 <div><label>Mobile Number</label><input type="tel" id="mobile" placeholder="03xx-xxxxxxx"></div>
-<div><label>Payment</label><select id="payment"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option></select></div>
+<div><label>Payment</label><select id="payment"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
 </div>
 <label>Select Your Seats</label>
 <div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
@@ -144,7 +145,7 @@ footer b{color:#fff}
 <div id="liveRatings" style="margin-top:14px;line-height:1.9"></div>
 </div>
 <div class="booking" style="margin-top:26px">
-<h2>🧾 Check My Booking</h2>
+<h2 id="checkbooking">🧾 Check My Booking / Cancel Seat</h2>
 <div class="grid">
 <div><label>Booking Code</label><input id="checkCode" placeholder="SE-XXXXXX"></div>
 <div><label>Mobile Number</label><input id="checkMobile" placeholder="03xx-xxxxxxx"></div>
