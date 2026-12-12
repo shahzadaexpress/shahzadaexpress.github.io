@@ -7,7 +7,7 @@ const DEFAULTS = {
   siteName: 'SHAHZADA EXPRESS',
   tagline: 'Online Ticket Booking',
   announcement: '',
-  whatsapp: '923711690374',
+  whatsapp: '923372312248',
   bookingOpen: true,
   buses: [
     { route: 'Karachi → Khan Bela', type: 'AC', time: '8:00 PM', fare: '' },
