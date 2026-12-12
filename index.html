@@ -68,9 +68,14 @@ footer b{color:#fff}
 <div><label>Select Route</label><select id="route"></select></div>
 <div><label>Travel Date</label><input type="date" id="date"></div>
 <div><label>Your Name</label><input type="text" id="name" placeholder="Enter your name"></div>
-<div><label>Number of Seats</label><input type="number" id="seats" min="1" max="40" value="1"></div>
+<div><label>Mobile Number</label><input type="tel" id="mobile" placeholder="03xx-xxxxxxx"></div>
+<div><label>Payment</label><select id="payment"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option></select></div>
 </div>
-<button class="btn" id="bookBtn" onclick="book()">Book Now on WhatsApp</button>
+<label>Select Your Seats</label>
+<div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
+<div style="margin-top:8px;font-size:14px">⬜ Available &nbsp; 🟩 Selected &nbsp; 🟥 Booked</div>
+<button class="btn" id="bookBtn" onclick="book()">Confirm Booking &amp; Get WhatsApp Receipt</button>
+<div id="bookMsg" style="margin-top:12px;font-weight:700;line-height:1.8"></div>
 </div>
 
 <div class="section" id="routes">
@@ -137,6 +142,15 @@ footer b{color:#fff}
 <div id="rateMsg" style="margin-top:10px;font-weight:700"></div>
 <div id="liveRatings" style="margin-top:14px;line-height:1.9"></div>
 </div>
+<div class="booking" style="margin-top:26px">
+<h2>🧾 Check My Booking</h2>
+<div class="grid">
+<div><label>Booking Code</label><input id="checkCode" placeholder="SE-XXXXXX"></div>
+<div><label>Mobile Number</label><input id="checkMobile" placeholder="03xx-xxxxxxx"></div>
+</div>
+<button class="btn" onclick="checkBooking()">Check Ticket</button>
+<div id="checkMsg" style="margin-top:12px;line-height:1.9"></div>
+</div>
 <div class="note">Your booking request will be sent on WhatsApp, and your seat will be confirmed there. Please arrive at the terminal on time before departure.</div>
 </div>
 <footer>
@@ -193,18 +207,66 @@ function showRatings(list){
   if(!list||!list.length)return;
   document.getElementById('liveRatings').innerHTML='<b>Recent ratings:</b><br>'+list.map(x=>'⭐'.repeat(x.stars)+' <b>'+x.name+'</b> — '+x.text).join('<br>');
 }
-loadSettings();
-function book(){
-  var route=document.getElementById('route').value;
-  var date=document.getElementById('date').value||'';
-  var name=document.getElementById('name').value||'';
-  var seats=document.getElementById('seats').value||'1';
-  var msg='Hello! SHAHZADA EXPRESS ticket booking:%0A'+
-    'Route: '+encodeURIComponent(route)+'%0A'+
-    'Date: '+encodeURIComponent(date)+'%0A'+
-    'Name: '+encodeURIComponent(name)+'%0A'+
-    'Seats: '+encodeURIComponent(seats);
-  window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
+let selectedSeats=new Set(), takenSeats=new Set();
+async function loadSeats(){
+  const route=document.getElementById('route').value;
+  const date=document.getElementById('date').value;
+  takenSeats=new Set();
+  if(route&&date){
+    try{
+      const r=await fetch('/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'seats',route,date})});
+      const d=await r.json(); takenSeats=new Set(d.taken||[]);
+    }catch(e){}
+  }
+  drawSeats();
+}
+function drawSeats(){
+  const map=document.getElementById('seatMap'); map.innerHTML='';
+  for(let i=1;i<=40;i++){
+    const b=document.createElement('button');
+    b.textContent=i;
+    b.style.cssText='padding:10px 0;border-radius:8px;border:1px solid #d1d5db;font-weight:800;cursor:pointer;background:'+(takenSeats.has(i)?'#ef4444':selectedSeats.has(i)?'#22c55e':'#fff')+';color:'+(takenSeats.has(i)||selectedSeats.has(i)?'#fff':'#111');
+    b.disabled=takenSeats.has(i);
+    b.onclick=()=>{selectedSeats.has(i)?selectedSeats.delete(i):selectedSeats.add(i);drawSeats();};
+    map.appendChild(b);
+  }
+}
+document.getElementById('route').addEventListener('change',()=>{selectedSeats.clear();loadSeats();});
+document.getElementById('date').addEventListener('change',loadSeats);
+async function checkBooking(){
+  const r=await fetch('/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
+  const d=await r.json();
+  document.getElementById('checkMsg').innerHTML=d.ok?
+    '🧾 <b>'+d.booking.code+'</b><br>Route: '+d.booking.route+'<br>Date: '+d.booking.date+'<br>Name: '+d.booking.name+'<br>Seats: '+d.booking.seats.join(', ')+'<br>Payment: '+d.booking.payment+'<br>Status: <b>'+d.booking.status+'</b>'
+    :'❌ Booking not found. Check code and mobile number.';
+}
+loadSettings().then(loadSeats);
+async function book(){
+  const route=document.getElementById('route').value;
+  const date=document.getElementById('date').value;
+  const name=document.getElementById('name').value;
+  const mobile=document.getElementById('mobile').value;
+  const payment=document.getElementById('payment').value;
+  const msgBox=document.getElementById('bookMsg');
+  if(!date||!name||!mobile){msgBox.textContent='❌ Please fill date, name and mobile number.';return;}
+  if(!selectedSeats.size){msgBox.textContent='❌ Please select at least one seat.';return;}
+  const seats=[...selectedSeats].sort((a,b)=>a-b);
+  const r=await fetch('/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'book',route,date,name,mobile,seats,payment})});
+  const d=await r.json();
+  if(!d.ok){msgBox.textContent='❌ '+(d.error||'Booking failed');loadSeats();return;}
+  const b=d.booking;
+  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+' — Receipt is opening on WhatsApp.';
+  const receipt='🧾 SHAHZADA EXPRESS — Booking Receipt%0A'+
+    'Code: '+b.code+'%0A'+
+    'Route: '+encodeURIComponent(b.route)+'%0A'+
+    'Date: '+b.date+'%0A'+
+    'Name: '+encodeURIComponent(b.name)+'%0A'+
+    'Mobile: '+encodeURIComponent(b.mobile)+'%0A'+
+    'Seats: '+b.seats.join(', ')+'%0A'+
+    'Payment: '+encodeURIComponent(b.payment)+'%0A'+
+    'Status: '+b.status;
+  window.open('https://wa.me/'+WA+'?text='+receipt,'_blank');
+  selectedSeats.clear(); loadSeats();
 }
 </script>
 </body>

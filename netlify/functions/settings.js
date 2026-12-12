@@ -56,6 +56,47 @@ exports.handler = async (event) => {
         return { statusCode: 200, headers, body: JSON.stringify({ ok: true, ratings: ratings.slice(0, 6) }) };
       }
 
+      if (body.action === 'book') {
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        const code = 'SE-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        const booking = {
+          code,
+          route: String(body.route || '').slice(0, 80),
+          date: String(body.date || '').slice(0, 20),
+          name: String(body.name || '').slice(0, 60),
+          mobile: String(body.mobile || '').replace(/[^0-9+]/g, '').slice(0, 15),
+          seats: Array.isArray(body.seats) ? body.seats.slice(0, 40).map(x => parseInt(x)).filter(x => x >= 1 && x <= 40) : [],
+          fare: String(body.fare || '').slice(0, 30),
+          payment: String(body.payment || 'Cash').slice(0, 30),
+          status: 'Pending',
+          time: new Date().toISOString()
+        };
+        // seat clash check
+        const taken = new Set();
+        bookings.filter(b => b.route === booking.route && b.date === booking.date && b.status !== 'Cancelled')
+          .forEach(b => b.seats.forEach(x => taken.add(x)));
+        const clash = booking.seats.filter(x => taken.has(x));
+        if (clash.length) return { statusCode: 409, headers, body: JSON.stringify({ error: 'Seats already booked: ' + clash.join(', ') }) };
+        bookings.unshift(booking);
+        await store.setJSON('bookings', bookings.slice(0, 500));
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, booking }) };
+      }
+
+      if (body.action === 'seats') {
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        const taken = [];
+        bookings.filter(b => b.route === body.route && b.date === body.date && b.status !== 'Cancelled')
+          .forEach(b => b.seats.forEach(x => taken.push(x)));
+        return { statusCode: 200, headers, body: JSON.stringify({ taken }) };
+      }
+
+      if (body.action === 'check') {
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        const b = bookings.find(x => x.code === String(body.code || '').toUpperCase() && x.mobile.replace(/[^0-9]/g, '').endsWith(String(body.mobile || '').replace(/[^0-9]/g, '').slice(-10)));
+        if (!b) return { statusCode: 404, headers, body: JSON.stringify({ error: 'Booking not found' }) };
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, booking: b }) };
+      }
+
       if (body.action === 'setup') {
         if (pw) return { statusCode: 400, headers, body: JSON.stringify({ error: 'password already set' }) };
         if (!body.password || body.password.length < 4) return { statusCode: 400, headers, body: JSON.stringify({ error: 'password too short' }) };
@@ -76,7 +117,8 @@ exports.handler = async (event) => {
       if (body.action === 'login') {
         const settings = (await store.get('settings', { type: 'json' })) || DEFAULTS;
         const alerts = (await store.get('alerts', { type: 'json' })) || [];
-        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, settings, alerts }) };
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, settings, alerts, bookings }) };
       }
 
       if (body.action === 'changepassword') {
@@ -84,6 +126,13 @@ exports.handler = async (event) => {
         const salt2 = crypto.randomBytes(8).toString('hex');
         await store.setJSON('adminpw', { salt: salt2, hash: hash(body.newPassword, salt2) });
         return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+      }
+
+      if (body.action === 'booking-status') {
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        const b = bookings.find(x => x.code === body.code);
+        if (b) { b.status = ['Pending','Confirmed','Cancelled'].includes(body.status) ? body.status : b.status; await store.setJSON('bookings', bookings); }
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, bookings }) };
       }
 
       if (body.action === 'save') {

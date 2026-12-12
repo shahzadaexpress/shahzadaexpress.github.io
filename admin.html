@@ -30,6 +30,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155
 <div class="msg" id="loginMsg"></div>
 </div>
 <div id="panel" style="display:none">
+<div class="card"><h3>🧾 Bookings (Ticket / Payment)</h3><div id="bookings" class="msg">No bookings yet.</div></div>
 <div class="card"><h3>🔔 Admin Panel Alerts</h3><div id="alerts" class="msg">No alerts yet.</div></div>
 <div class="card">
 <h3>Website Settings</h3>
@@ -86,12 +87,26 @@ async function login(){
   const {status,data}=await api({action:'login',password:PW});
   if(status!==200){msg.textContent='❌ Wrong password';return;}
   settings=data.settings;
+  if(data.bookings)renderBookings(data.bookings);
   if(data.alerts&&data.alerts.length){
     document.getElementById('alerts').innerHTML=data.alerts.slice(0,10).map(x=>'⚠️ '+(x.type==='alert-login-fail'?'Wrong password try':'Admin panel opened')+' — '+new Date(x.time).toLocaleString()).join('<br>');
   }
   document.getElementById('loginCard').style.display='none';
   document.getElementById('panel').style.display='block';
   fill();
+}
+function renderBookings(list){
+  const box=document.getElementById('bookings');
+  if(!list.length){box.textContent='No bookings yet.';return;}
+  box.innerHTML=list.map(b=>'<div style="border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px">'+
+    '🧾 <b>'+b.code+'</b> — '+b.status+'<br>'+b.route+'<br>Date: '+b.date+' | Seats: '+b.seats.join(', ')+
+    '<br>'+b.name+' | '+b.mobile+'<br>Payment: '+b.payment+
+    '<br><button class="btn gray" onclick="setStatus(\''+b.code+'\',\'Confirmed\')">Confirm</button> '+
+    '<button class="btn red" onclick="setStatus(\''+b.code+'\',\'Cancelled\')">Cancel</button></div>').join('');
+}
+async function setStatus(code,status){
+  const {data}=await api({action:'booking-status',password:PW,code,status});
+  if(data.bookings)renderBookings(data.bookings);
 }
 function fill(){
   document.getElementById('siteName').value=settings.siteName||'';
