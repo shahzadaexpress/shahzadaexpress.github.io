@@ -25,6 +25,7 @@ async function getStore() {
 }
 
 exports.handler = async (event) => {
+  if (blobs && blobs.connectLambda) { try { blobs.connectLambda(event); } catch (e) {} }
   const headers = { 'Content-Type': 'application/json' };
   try {
     const store = await getStore();
