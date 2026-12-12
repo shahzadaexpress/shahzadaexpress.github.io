@@ -89,6 +89,37 @@ footer b{color:#fff}
 </div>
 </div>
 
+
+<div class="section">
+<div class="kicker">Uncover your travel diaries</div>
+<h2>Popular Destinations</h2>
+<div class="cards">
+<div class="card"><div class="img"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div></div></div>
+<div class="card"><div class="img"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div></div></div>
+<div class="card"><div class="img"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div></div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="kicker">Manage your tickets hassle-free</div>
+<h2>Easy Booking &amp; Support</h2>
+<div class="why">
+<div class="card"><div class="body"><h3>🎫 Easy Online Booking</h3><p>Book your seat in minutes from this website. Your booking is confirmed on WhatsApp.</p></div></div>
+<div class="card"><div class="body"><h3>↩️ Refund Policy</h3><p>Plans changed? Contact us on WhatsApp before departure for refund and exchange help.</p></div></div>
+<div class="card"><div class="body"><h3>📍 Bus Tracking</h3><p>Ask us on WhatsApp and we will share your bus location and arrival updates.</p></div></div>
+</div>
+</div>
+
+<div class="section">
+<div class="kicker">Our testimonials</div>
+<h2>What Our Travelers Are Saying</h2>
+<div class="why">
+<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Comfortable seats and on-time departure. Best service on this route."</p></div></div>
+<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Booking on WhatsApp was very easy, seat confirmed in minutes."</p></div></div>
+<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Clean AC coach and polite staff. Highly recommended."</p></div></div>
+</div>
+</div>
+
 <div class="note">Your booking request will be sent on WhatsApp, and your seat will be confirmed there. Please arrive at the terminal on time before departure.</div>
 </div>
 <footer>
@@ -126,6 +157,7 @@ function pickRoute(el){
   for(const o of sel.options){ if(o.text===el.dataset.route) sel.value=o.value||o.text; }
   window.scrollTo({top:0,behavior:'smooth'});
 }
+document.querySelectorAll('.section .card .img').forEach(el=>{if(window.BUS_IMG)el.style.backgroundImage='url('+window.BUS_IMG+')';});
 loadSettings();
 function book(){
   var route=document.getElementById('route').value;
