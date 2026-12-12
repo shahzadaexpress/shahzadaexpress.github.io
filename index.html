@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAHZADA EXPRESS — Online Ticket Booking</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#0b1220;color:#eef2ff}
+header{background:linear-gradient(135deg,#14532d,#166534);padding:28px 16px;text-align:center}
+header h1{font-size:32px;letter-spacing:1px}
+header p{opacity:.9;margin-top:6px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px}
+h2{margin:22px 0 10px;font-size:20px}
+.card{background:#131c30;border:1px solid #263453;border-radius:14px;padding:16px;margin-bottom:12px}
+.route{font-size:19px;font-weight:700}
+.meta{opacity:.85;margin-top:6px;line-height:1.6}
+.badge{display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+.btn{display:inline-block;background:#22c55e;color:#06240f;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;text-decoration:none;margin-top:12px}
+.note{background:#1e293b;border-radius:12px;padding:14px;line-height:1.7}
+footer{text-align:center;opacity:.7;padding:20px;font-size:13px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#eef2ff;margin-top:8px;font-size:16px}
+label{display:block;margin-top:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1 id="siteName">🚌 SHAHZADA EXPRESS</h1>
+<p id="tagline">Online Ticket Booking — Karachi to Khanpur and Khan Bela</p>
+<p id="announcement" style="font-weight:700"></p>
+</header>
+<div class="wrap">
+<h2>❄️ AC Coach</h2>
+<div id="acBuses"></div>
+<h2>🚌 Non-AC</h2>
+<div id="nonacBuses"></div>
+<h2>🎫 Book Your Ticket</h2>
+<div class="card">
+<label>Select Route</label>
+<select id="route"></select>
+<label>Travel Date</label>
+<input type="date" id="date">
+<label>Your Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+<label>Number of Seats</label>
+<input type="number" id="seats" min="1" max="40" value="1">
+<button class="btn" onclick="book()">Send Booking on WhatsApp</button>
+</div>
+<div class="note">Your booking request will be sent on WhatsApp, and your seat will be confirmed there. Please arrive at the terminal on time before departure.</div>
+</div>
+<footer>SHAHZADA EXPRESS — Your journey, our responsibility<br>Powered by LEGEND WARRAICH</footer>
+<script>
+let WA='923711690374';
+async function loadSettings(){
+  try{
+    const r=await fetch('/.netlify/functions/settings');
+    const {settings}=await r.json();
+    if(!settings)return;
+    document.getElementById('siteName').textContent='🚌 '+settings.siteName;
+    document.getElementById('tagline').textContent=settings.tagline;
+    document.getElementById('announcement').textContent=settings.announcement||'';
+    if(settings.whatsapp)WA=settings.whatsapp;
+    const ac=settings.buses.filter(b=>b.type==='AC');
+    const non=settings.buses.filter(b=>b.type!=='AC');
+    const card=b=>'<div class="card"><div class="route">'+b.route+' <span class="badge">'+b.type+'</span></div><div class="meta">🕗 Departure: '+b.time+(b.fare?'<br>🎫 Fare: Rs. '+b.fare:'<br>🎫 Fare will be confirmed at booking time')+'</div></div>';
+    document.getElementById('acBuses').innerHTML=ac.length?ac.map(card).join(''):'<div class="card"><div class="meta">AC buses coming soon.</div></div>';
+    document.getElementById('nonacBuses').innerHTML=non.length?non.map(card).join(''):'<div class="card"><div class="meta">Non-AC buses are coming soon. Contact us on WhatsApp for details.</div></div>';
+    document.getElementById('route').innerHTML=settings.buses.map(b=>'<option>'+b.route+' ('+b.type+', '+b.time+')</option>').join('');
+    if(!settings.bookingOpen){
+      document.querySelector('.btn').disabled=true;
+      document.querySelector('.btn').textContent='Booking Closed';
+    }
+  }catch(e){}
+}
+loadSettings();
+function book(){
+  var route=document.getElementById('route').value;
+  var date=document.getElementById('date').value||'';
+  var name=document.getElementById('name').value||'';
+  var seats=document.getElementById('seats').value||'1';
+  var msg='Hello! SHAHZADA EXPRESS ticket booking:%0A'+
+    'Route: '+encodeURIComponent(route)+'%0A'+
+    'Date: '+encodeURIComponent(date)+'%0A'+
+    'Name: '+encodeURIComponent(name)+'%0A'+
+    'Seats: '+encodeURIComponent(seats);
+  window.open('https://wa.me/'+WA+'?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>

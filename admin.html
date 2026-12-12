@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — SHAHZADA EXPRESS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#0b1220;color:#eef2ff}
+.wrap{max-width:760px;margin:0 auto;padding:20px 14px 40px}
+h1{font-size:24px;margin-bottom:14px}
+.card{background:#131c30;border:1px solid #263453;border-radius:14px;padding:16px;margin-bottom:12px}
+label{display:block;margin-top:12px;font-weight:600}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#eef2ff;margin-top:8px;font-size:16px}
+.btn{display:inline-block;background:#22c55e;color:#06240f;font-weight:800;border:none;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer;margin-top:14px}
+.btn.gray{background:#334155;color:#eef2ff}
+.btn.red{background:#ef4444;color:#fff}
+.msg{margin-top:12px;line-height:1.6}
+.bus{border:1px solid #334155;border-radius:12px;padding:12px;margin-top:12px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🔐 Admin Panel — SHAHZADA EXPRESS</h1>
+<div class="card" id="loginCard">
+<label id="pwLabel">Admin Password</label>
+<input type="password" id="password" placeholder="Enter password">
+<button class="btn" id="loginBtn" onclick="login()">Login</button>
+<div class="msg" id="loginMsg"></div>
+</div>
+<div id="panel" style="display:none">
+<div class="card">
+<h3>Website Settings</h3>
+<label>Site Name</label><input id="siteName">
+<label>Tagline</label><input id="tagline">
+<label>Announcement (top note)</label><input id="announcement" placeholder="e.g. Eid special discount">
+<label>WhatsApp Number (with country code)</label><input id="whatsapp">
+<label>Online Booking</label>
+<select id="bookingOpen"><option value="true">Open</option><option value="false">Closed</option></select>
+</div>
+<div class="card">
+<h3>Buses</h3>
+<div id="buses"></div>
+<button class="btn gray" onclick="addBus()">+ Add Bus</button>
+</div>
+<button class="btn" onclick="save()">💾 Save All</button>
+<div class="msg" id="saveMsg"></div>
+</div>
+</div>
+<script>
+let PW='', passwordSet=true, settings=null;
+async function api(body){
+  const r=await fetch('/.netlify/functions/settings',{method:body?'POST':'GET',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  return {status:r.status,data:await r.json()};
+}
+async function init(){
+  const {data}=await api();
+  passwordSet=data.passwordSet;
+  if(!passwordSet){
+    document.getElementById('pwLabel').textContent='Set Your Admin Password (first time)';
+    document.getElementById('loginBtn').textContent='Set Password';
+  }
+}
+async function login(){
+  PW=document.getElementById('password').value;
+  const msg=document.getElementById('loginMsg');
+  if(!passwordSet){
+    const {status,data}=await api({action:'setup',password:PW});
+    if(status!==200){msg.textContent='❌ '+(data.error||'Error');return;}
+    passwordSet=true;
+  }
+  const {status,data}=await api({action:'login',password:PW});
+  if(status!==200){msg.textContent='❌ Wrong password';return;}
+  settings=data.settings;
+  document.getElementById('loginCard').style.display='none';
+  document.getElementById('panel').style.display='block';
+  fill();
+}
+function fill(){
+  document.getElementById('siteName').value=settings.siteName||'';
+  document.getElementById('tagline').value=settings.tagline||'';
+  document.getElementById('announcement').value=settings.announcement||'';
+  document.getElementById('whatsapp').value=settings.whatsapp||'';
+  document.getElementById('bookingOpen').value=String(!!settings.bookingOpen);
+  renderBuses();
+}
+function renderBuses(){
+  const box=document.getElementById('buses');box.innerHTML='';
+  settings.buses.forEach((b,i)=>{
+    const d=document.createElement('div');d.className='bus';
+    d.innerHTML='<label>Route</label><input data-i="'+i+'" data-k="route" value="'+(b.route||'').replace(/"/g,'&quot;')+'">'+
+    '<div class="row"><div><label>Type</label><select data-i="'+i+'" data-k="type"><option'+(b.type==='AC'?' selected':'')+'>AC</option><option'+(b.type==='Non-AC'?' selected':'')+'>Non-AC</option></select></div>'+
+    '<div><label>Time</label><input data-i="'+i+'" data-k="time" value="'+(b.time||'').replace(/"/g,'&quot;')+'" placeholder="8:00 PM"></div>'+
+    '<div><label>Fare (Rs.)</label><input data-i="'+i+'" data-k="fare" value="'+(b.fare||'').replace(/"/g,'&quot;')+'" placeholder="3500"></div></div>'+
+    '<button class="btn red" onclick="delBus('+i+')">Delete Bus</button>';
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input,select').forEach(el=>{
+    el.addEventListener('input',()=>{settings.buses[el.dataset.i][el.dataset.k]=el.value;});
+    el.addEventListener('change',()=>{settings.buses[el.dataset.i][el.dataset.k]=el.value;});
+  });
+}
+function addBus(){settings.buses.push({route:'Karachi → ',type:'AC',time:'',fare:''});renderBuses();}
+function delBus(i){settings.buses.splice(i,1);renderBuses();}
+async function save(){
+  settings.siteName=document.getElementById('siteName').value;
+  settings.tagline=document.getElementById('tagline').value;
+  settings.announcement=document.getElementById('announcement').value;
+  settings.whatsapp=document.getElementById('whatsapp').value;
+  settings.bookingOpen=document.getElementById('bookingOpen').value==='true';
+  const {status,data}=await api({action:'save',password:PW,settings});
+  document.getElementById('saveMsg').textContent=status===200?'✅ Saved! Website updated.':'❌ '+(data.error||'Error');
+  if(status===200)settings=data.settings;
+}
+init();
+</script>
+</body>
+</html>
