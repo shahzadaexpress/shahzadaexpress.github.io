@@ -5,7 +5,7 @@ try { blobs = require('@netlify/blobs'); } catch (e) { blobs = null; }
 
 const DEFAULTS = {
   siteName: 'SHAHZADA EXPRESS',
-  tagline: 'Online Ticket Booking — Karachi to Khanpur and Khan Bela',
+  tagline: 'Online Ticket Booking',
   announcement: '',
   whatsapp: '923711690374',
   bookingOpen: true,
