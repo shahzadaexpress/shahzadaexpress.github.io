@@ -30,6 +30,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155
 <div class="msg" id="loginMsg"></div>
 </div>
 <div id="panel" style="display:none">
+<div class="card"><h3>🔔 Admin Panel Alerts</h3><div id="alerts" class="msg">No alerts yet.</div></div>
 <div class="card">
 <h3>Website Settings</h3>
 <label>Site Name</label><input id="siteName">
@@ -73,6 +74,9 @@ async function login(){
   const {status,data}=await api({action:'login',password:PW});
   if(status!==200){msg.textContent='❌ Wrong password';return;}
   settings=data.settings;
+  if(data.alerts&&data.alerts.length){
+    document.getElementById('alerts').innerHTML=data.alerts.slice(0,10).map(x=>'⚠️ '+(x.type==='alert-login-fail'?'Wrong password try':'Admin panel opened')+' — '+new Date(x.time).toLocaleString()).join('<br>');
+  }
   document.getElementById('loginCard').style.display='none';
   document.getElementById('panel').style.display='block';
   fill();
@@ -113,6 +117,7 @@ async function save(){
   document.getElementById('saveMsg').textContent=status===200?'✅ Saved! Website updated.':'❌ '+(data.error||'Error');
   if(status===200)settings=data.settings;
 }
+api({action:'alert-open'});
 init();
 </script>
 </body>
