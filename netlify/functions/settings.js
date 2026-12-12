@@ -71,6 +71,13 @@ exports.handler = async (event) => {
         return { statusCode: 200, headers, body: JSON.stringify({ ok: true, settings, alerts }) };
       }
 
+      if (body.action === 'changepassword') {
+        if (!body.newPassword || body.newPassword.length < 4) return { statusCode: 400, headers, body: JSON.stringify({ error: 'new password too short' }) };
+        const salt2 = crypto.randomBytes(8).toString('hex');
+        await store.setJSON('adminpw', { salt: salt2, hash: hash(body.newPassword, salt2) });
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+      }
+
       if (body.action === 'save') {
         const s = body.settings || {};
         const clean = {
