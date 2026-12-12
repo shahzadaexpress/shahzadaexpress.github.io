@@ -94,9 +94,9 @@ footer b{color:#fff}
 <div class="kicker">Uncover your travel diaries</div>
 <h2>Popular Destinations</h2>
 <div class="cards">
-<div class="card"><div class="img"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div></div></div>
-<div class="card"><div class="img"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div></div></div>
-<div class="card"><div class="img"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div></div></div>
+<div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div></div></div>
+<div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div></div></div>
+<div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div></div></div>
 </div>
 </div>
 
@@ -127,6 +127,7 @@ footer b{color:#fff}
 Powered by LEGEND WARRAICH
 </footer>
 <script src="bus.js"></script>
+<script src="cities.js"></script>
 <script>
 let WA='923711690374';
 async function loadSettings(){
@@ -159,7 +160,7 @@ function pickRoute(el){
 }
 if(window.BUS_IMG){document.getElementById('logoImg').src=window.BUS_IMG;
 document.querySelector('.hero').style.backgroundImage='linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('+window.BUS_IMG+')';}
-document.querySelectorAll('.section .card .img').forEach(el=>{if(window.BUS_IMG)el.style.backgroundImage='url('+window.BUS_IMG+')';});
+document.querySelectorAll('[data-city]').forEach(el=>{if(window.CITY_IMG&&window.CITY_IMG[el.dataset.city])el.style.backgroundImage='url('+window.CITY_IMG[el.dataset.city]+')';});
 loadSettings();
 function book(){
   var route=document.getElementById('route').value;
