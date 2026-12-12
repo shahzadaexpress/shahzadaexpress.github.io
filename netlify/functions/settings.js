@@ -34,7 +34,8 @@ exports.handler = async (event) => {
     if (event.httpMethod === 'GET') {
       const settings = (await store.get('settings', { type: 'json' })) || DEFAULTS;
       const pw = await store.get('adminpw', { type: 'json' });
-      return { statusCode: 200, headers, body: JSON.stringify({ settings, passwordSet: !!pw }) };
+      const ratings = (await store.get('ratings', { type: 'json' })) || [];
+      return { statusCode: 200, headers, body: JSON.stringify({ settings, passwordSet: !!pw, ratings: ratings.slice(0, 6) }) };
     }
 
     if (event.httpMethod === 'POST') {
@@ -46,6 +47,13 @@ exports.handler = async (event) => {
         alerts.unshift({ type: body.action, time: new Date().toISOString(), ua: String(event.headers['user-agent'] || '').slice(0, 120) });
         await store.setJSON('alerts', alerts.slice(0, 50));
         return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+      }
+
+      if (body.action === 'rating') {
+        const ratings = (await store.get('ratings', { type: 'json' })) || [];
+        ratings.unshift({ stars: Math.min(5, Math.max(1, parseInt(body.stars) || 5)), name: String(body.name || 'Passenger').slice(0, 40), text: String(body.text || '').slice(0, 200), time: new Date().toISOString() });
+        await store.setJSON('ratings', ratings.slice(0, 50));
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, ratings: ratings.slice(0, 6) }) };
       }
 
       if (body.action === 'setup') {

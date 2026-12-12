@@ -48,7 +48,13 @@ footer b{color:#fff}
 <body>
 <div class="topbar">
 <div class="logo"><img id="logoImg" alt="SHAHZADA EXPRESS bus" style="width:64px;height:44px;object-fit:cover;object-position:center 62%;border-radius:8px;vertical-align:middle;margin-right:10px">SHAHZADA <span>EXPRESS</span></div>
+<nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<a class="adminbtn" style="background:#1f2937;color:#fff" href="#booking">Book Ticket</a>
+<a class="adminbtn" style="background:#1f2937;color:#fff" href="#routes">Routes</a>
+<a class="adminbtn" style="background:#1f2937;color:#fff" href="#destinations">Destinations</a>
+<a class="adminbtn" style="background:#1f2937;color:#fff" href="#rating">Rating</a>
 <a class="adminbtn" href="admin.html">🔐 Admin Panel</a>
+</nav>
 </div>
 <header class="hero">
 <h1 id="siteName">Travel in Comfort with <span>SHAHZADA EXPRESS</span></h1>
@@ -56,7 +62,7 @@ footer b{color:#fff}
 <p id="announcement"></p>
 </header>
 <div class="wrap">
-<div class="booking">
+<div class="booking" id="booking">
 <h2>🎫 Book Your Ticket</h2>
 <div class="grid">
 <div><label>Select Route</label><select id="route"></select></div>
@@ -67,7 +73,7 @@ footer b{color:#fff}
 <button class="btn" id="bookBtn" onclick="book()">Book Now on WhatsApp</button>
 </div>
 
-<div class="section">
+<div class="section" id="routes">
 <div class="kicker">At your service with quality travel</div>
 <h2>❄️ AC Coach Routes</h2>
 <div class="cards" id="acBuses"></div>
@@ -90,13 +96,13 @@ footer b{color:#fff}
 </div>
 
 
-<div class="section">
+<div class="section" id="destinations">
 <div class="kicker">Uncover your travel diaries</div>
 <h2>Popular Destinations</h2>
 <div class="cards">
-<div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div></div></div>
-<div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div></div></div>
-<div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div></div></div>
+<div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div><a class="btn" href="#booking">Book Now</a></div></div>
+<div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div><a class="btn" href="#booking" onclick="pickCity('Khan Bela')">Book Now</a></div></div>
+<div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div><a class="btn" href="#booking" onclick="pickCity('Khanpur')">Book Now</a></div></div>
 </div>
 </div>
 
@@ -110,7 +116,7 @@ footer b{color:#fff}
 </div>
 </div>
 
-<div class="section">
+<div class="section" id="rating">
 <div class="kicker">Our testimonials</div>
 <h2>What Our Travelers Are Saying</h2>
 <div class="why">
@@ -120,6 +126,17 @@ footer b{color:#fff}
 </div>
 </div>
 
+<div class="booking" style="margin-top:26px">
+<h2>⭐ Rate Your Journey</h2>
+<div id="stars" style="font-size:34px;cursor:pointer;letter-spacing:4px"></div>
+<div class="grid">
+<div><label>Your Name</label><input id="rateName" placeholder="Enter your name"></div>
+<div><label>Your Review</label><input id="rateText" placeholder="How was your journey?"></div>
+</div>
+<button class="btn" onclick="submitRating()">Submit Rating</button>
+<div id="rateMsg" style="margin-top:10px;font-weight:700"></div>
+<div id="liveRatings" style="margin-top:14px;line-height:1.9"></div>
+</div>
 <div class="note">Your booking request will be sent on WhatsApp, and your seat will be confirmed there. Please arrive at the terminal on time before departure.</div>
 </div>
 <footer>
@@ -133,7 +150,8 @@ let WA='923711690374';
 async function loadSettings(){
   try{
     const r=await fetch('/.netlify/functions/settings');
-    const {settings}=await r.json();
+    const {settings,ratings}=await r.json();
+    showRatings(ratings);
     if(!settings)return;
     document.getElementById('tagline').textContent=settings.tagline;
     document.getElementById('announcement').textContent=settings.announcement||'';
@@ -161,6 +179,20 @@ function pickRoute(el){
 if(window.BUS_IMG){document.getElementById('logoImg').src=window.BUS_IMG;
 document.querySelector('.hero').style.backgroundImage='linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('+window.BUS_IMG+')';}
 document.querySelectorAll('[data-city]').forEach(el=>{if(window.CITY_IMG&&window.CITY_IMG[el.dataset.city])el.style.backgroundImage='url('+window.CITY_IMG[el.dataset.city]+')';});
+let myStars=5;
+function drawStars(){document.getElementById('stars').innerHTML=[1,2,3,4,5].map(i=>'<span onclick="myStars='+i+';drawStars()">'+(i<=myStars?'⭐':'☆')+'</span>').join('');}
+drawStars();
+function pickCity(city){const sel=document.getElementById('route');for(const o of sel.options){if(o.text.includes(city)){sel.selectedIndex=o.index;break;}}}
+async function submitRating(){
+  const r=await fetch('/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'rating',stars:myStars,name:document.getElementById('rateName').value,text:document.getElementById('rateText').value})});
+  const d=await r.json();
+  document.getElementById('rateMsg').textContent=d.ok?'✅ Thank you! Your rating is saved.':'❌ Something went wrong';
+  if(d.ratings)showRatings(d.ratings);
+}
+function showRatings(list){
+  if(!list||!list.length)return;
+  document.getElementById('liveRatings').innerHTML='<b>Recent ratings:</b><br>'+list.map(x=>'⭐'.repeat(x.stars)+' <b>'+x.name+'</b> — '+x.text).join('<br>');
+}
 loadSettings();
 function book(){
   var route=document.getElementById('route').value;
