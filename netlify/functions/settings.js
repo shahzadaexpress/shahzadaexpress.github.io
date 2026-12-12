@@ -97,6 +97,15 @@ exports.handler = async (event) => {
         return { statusCode: 200, headers, body: JSON.stringify({ ok: true, booking: b }) };
       }
 
+      if (body.action === 'cancel') {
+        const bookings = (await store.get('bookings', { type: 'json' })) || [];
+        const b = bookings.find(x => x.code === String(body.code || '').toUpperCase() && x.mobile.replace(/[^0-9]/g, '').endsWith(String(body.mobile || '').replace(/[^0-9]/g, '').slice(-10)));
+        if (!b) return { statusCode: 404, headers, body: JSON.stringify({ error: 'Booking not found' }) };
+        b.status = 'Cancelled';
+        await store.setJSON('bookings', bookings);
+        return { statusCode: 200, headers, body: JSON.stringify({ ok: true, booking: b }) };
+      }
+
       if (body.action === 'setup') {
         if (pw) return { statusCode: 400, headers, body: JSON.stringify({ error: 'password already set' }) };
         if (!body.password || body.password.length < 4) return { statusCode: 400, headers, body: JSON.stringify({ error: 'password too short' }) };

@@ -150,6 +150,7 @@ footer b{color:#fff}
 <div><label>Mobile Number</label><input id="checkMobile" placeholder="03xx-xxxxxxx"></div>
 </div>
 <button class="btn" onclick="checkBooking()">Check Ticket</button>
+<button class="btn" style="background:#ef4444;color:#fff" onclick="cancelBooking()">Cancel My Seat</button>
 <div id="checkMsg" style="margin-top:12px;line-height:1.9"></div>
 </div>
 <div class="section" id="support">
@@ -249,6 +250,13 @@ async function checkBooking(){
   document.getElementById('checkMsg').innerHTML=d.ok?
     '🧾 <b>'+d.booking.code+'</b><br>Route: '+d.booking.route+'<br>Date: '+d.booking.date+'<br>Name: '+d.booking.name+'<br>Seats: '+d.booking.seats.join(', ')+'<br>Payment: '+d.booking.payment+'<br>Status: <b>'+d.booking.status+'</b>'
     :'❌ Booking not found. Check code and mobile number.';
+}
+async function cancelBooking(){
+  if(!confirm('Cancel your booking?'))return;
+  const r=await fetch('/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cancel',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
+  const d=await r.json();
+  document.getElementById('checkMsg').innerHTML=d.ok?'✅ Booking <b>'+d.booking.code+'</b> cancelled. Your seats are now free.':'❌ Booking not found. Check code and mobile number.';
+  loadSeats();
 }
 loadSettings().then(loadSeats);
 async function book(){
