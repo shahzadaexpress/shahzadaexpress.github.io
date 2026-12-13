@@ -182,7 +182,7 @@ async function loadSettings(){
     if(!settings)return;
     document.getElementById('tagline').textContent=settings.tagline;
     document.getElementById('announcement').textContent=settings.announcement||'';
-    if(settings.whatsapp)WA=settings.whatsapp;
+    WA='923372312248';
     const card=b=>'<div class="card"><div class="img" style="background-image:url('+window.BUS_IMG+')"></div><div class="body"><div class="route">'+b.route+' <span class="badge'+(b.type==='AC'?'':' nonac')+'">'+b.type+'</span></div>'+
       '<div class="features">❄️ Air Conditioning<br>💺 Comfortable Seats<br>🕗 Departure: '+b.time+'</div>'+
       '<div class="fare">'+(b.fare?'PKR <b>'+b.fare+'</b>':'Fare will be confirmed at booking time')+'</div>'+
@@ -196,7 +196,15 @@ async function loadSettings(){
       const btn=document.getElementById('bookBtn');
       btn.disabled=true;btn.textContent='Booking Closed';
     }
-  }catch(e){}
+  }catch(e){
+    const settings={tagline:'Online Ticket Booking',announcement:'',bookingOpen:true,buses:[
+      {route:'Karachi \u2192 Khan Bela',type:'AC',time:'8:00 PM',fare:''},
+      {route:'Karachi \u2192 Khanpur',type:'AC',time:'10:00 PM',fare:''}]};
+    const card=b=>'<div class="card"><div class="img" style="background-image:url('+window.BUS_IMG+')"></div><div class="body"><div class="route">'+b.route+' <span class="badge">'+b.type+'</span></div><div class="features">\u2744\uFE0F Air Conditioning<br>\uD83D\uDCBA Comfortable Seats<br>\uD83D\uDD57 Departure: '+b.time+'</div><div class="fare">Fare will be confirmed at booking time</div><a class="btn" href="#booking">Book Now</a></div></div>';
+    document.getElementById('acBuses').innerHTML=settings.buses.map(card).join('');
+    document.getElementById('nonacBuses').innerHTML='<div class="card"><div class="body">Non-AC buses are coming soon. Contact us on WhatsApp for details.</div></div>';
+    document.getElementById('route').innerHTML=settings.buses.map(b=>'<option>'+b.route+' ('+b.type+', '+b.time+')</option>').join('');
+  }
 }
 function pickRoute(el){
   const sel=document.getElementById('route');
