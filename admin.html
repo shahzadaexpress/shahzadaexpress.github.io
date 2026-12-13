@@ -31,6 +31,7 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155
 </div>
 <div id="panel" style="display:none">
 <div class="card"><h3>🧾 Bookings (Ticket / Payment)</h3><div id="bookings" class="msg">No bookings yet.</div></div>
+<div class="card"><h3>⭐ Ratings</h3><div id="ratings" class="msg">No ratings yet.</div></div>
 <div class="card"><h3>🔔 Admin Panel Alerts</h3><div id="alerts" class="msg">No alerts yet.</div></div>
 <div class="card">
 <h3>Website Settings</h3>
@@ -88,6 +89,7 @@ async function login(){
   if(status!==200){msg.textContent='❌ Wrong password';return;}
   settings=data.settings;
   if(data.bookings)renderBookings(data.bookings);
+  if(data.ratings&&data.ratings.length)document.getElementById('ratings').innerHTML=data.ratings.map(x=>'⭐'.repeat(x.stars)+' <b>'+x.name+'</b> — '+x.text).join('<br>');
   if(data.alerts&&data.alerts.length){
     document.getElementById('alerts').innerHTML=data.alerts.slice(0,10).map(x=>'⚠️ '+(x.type==='alert-login-fail'?'Wrong password try':'Admin panel opened')+' — '+new Date(x.time).toLocaleString()).join('<br>');
   }
@@ -107,6 +109,7 @@ function renderBookings(list){
 async function setStatus(code,status){
   const {data}=await api({action:'booking-status',password:PW,code,status});
   if(data.bookings)renderBookings(data.bookings);
+  if(data.ratings&&data.ratings.length)document.getElementById('ratings').innerHTML=data.ratings.map(x=>'⭐'.repeat(x.stars)+' <b>'+x.name+'</b> — '+x.text).join('<br>');
 }
 function fill(){
   document.getElementById('siteName').value=settings.siteName||'';

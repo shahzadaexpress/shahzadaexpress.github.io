@@ -143,7 +143,7 @@ footer b{color:#fff}
 </div>
 <button class="btn" onclick="submitRating()">Submit Rating</button>
 <div id="rateMsg" style="margin-top:10px;font-weight:700"></div>
-<div id="liveRatings" style="margin-top:14px;line-height:1.9"></div>
+
 </div>
 <div class="booking" style="margin-top:26px">
 <h2 id="checkbooking">🧾 Check My Booking / Cancel Seat</h2>
@@ -226,10 +226,7 @@ async function submitRating(){
   document.getElementById('rateMsg').textContent=d.ok?'✅ Thank you! Your rating is saved.':'❌ Something went wrong';
   if(d.ratings)showRatings(d.ratings);
 }
-function showRatings(list){
-  if(!list||!list.length)return;
-  document.getElementById('liveRatings').innerHTML='<b>Recent ratings:</b><br>'+list.map(x=>'⭐'.repeat(x.stars)+' <b>'+x.name+'</b> — '+x.text).join('<br>');
-}
+function showRatings(list){}
 let selectedSeats=new Set(), takenSeats=new Set();
 async function loadSeats(){
   const route=document.getElementById('route').value;
