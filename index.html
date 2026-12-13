@@ -176,7 +176,7 @@ Powered by LEGEND WARRAICH
 let WA='923372312248';
 async function loadSettings(){
   try{
-    const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings');
+    const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada');
     const {settings,ratings}=await r.json();
     showRatings(ratings);
     if(!settings)return;
@@ -219,7 +219,7 @@ function drawStars(){document.getElementById('stars').innerHTML=[1,2,3,4,5].map(
 drawStars();
 function pickCity(city){const sel=document.getElementById('route');for(const o of sel.options){if(o.text.includes(city)){sel.selectedIndex=o.index;break;}}}
 async function submitRating(){
-  const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'rating',stars:myStars,name:document.getElementById('rateName').value,text:document.getElementById('rateText').value})});
+  const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'rating',stars:myStars,name:document.getElementById('rateName').value,text:document.getElementById('rateText').value})});
   const d=await r.json();
   document.getElementById('rateMsg').textContent=d.ok?'✅ Thank you! Your rating is saved.':'❌ Something went wrong';
   if(d.ratings)showRatings(d.ratings);
@@ -235,7 +235,7 @@ async function loadSeats(){
   takenSeats=new Set();
   if(route&&date){
     try{
-      const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'seats',route,date})});
+      const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'seats',route,date})});
       const d=await r.json(); takenSeats=new Set(d.taken||[]);
     }catch(e){}
   }
@@ -255,7 +255,7 @@ function drawSeats(){
 document.getElementById('route').addEventListener('change',()=>{selectedSeats.clear();loadSeats();});
 document.getElementById('date').addEventListener('change',loadSeats);
 async function checkBooking(){
-  const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
+  const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
   const d=await r.json();
   document.getElementById('checkMsg').innerHTML=d.ok?
     '🧾 <b>'+d.booking.code+'</b><br>Route: '+d.booking.route+'<br>Date: '+d.booking.date+'<br>Name: '+d.booking.name+'<br>Seats: '+d.booking.seats.join(', ')+'<br>Payment: '+d.booking.payment+'<br>Status: <b>'+d.booking.status+'</b>'
@@ -263,7 +263,7 @@ async function checkBooking(){
 }
 async function cancelBooking(){
   if(!confirm('Cancel your booking?'))return;
-  const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cancel',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
+  const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cancel',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
   const d=await r.json();
   document.getElementById('checkMsg').innerHTML=d.ok?'✅ Booking <b>'+d.booking.code+'</b> cancelled. Your seats are now free.':'❌ Booking not found. Check code and mobile number.';
   loadSeats();
@@ -286,7 +286,7 @@ async function book(){
   if(!date||!name||!mobile){msgBox.textContent='❌ Please fill date, name and mobile number.';return;}
   if(!selectedSeats.size){msgBox.textContent='❌ Please select at least one seat.';return;}
   const seats=[...selectedSeats].sort((a,b)=>a-b);
-  const r=await fetch('https://shahzadaexpress.netlify.app/.netlify/functions/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'book',route,date,name,mobile,seats,payment})});
+  const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'book',route,date,name,mobile,seats,payment})});
   const d=await r.json();
   if(!d.ok){msgBox.textContent='❌ '+(d.error||'Booking failed');loadSeats();return;}
   const b=d.booking;
