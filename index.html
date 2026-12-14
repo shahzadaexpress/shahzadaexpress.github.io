@@ -1,206 +1,167 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SHAHZADA EXPRESS — Online Ticket Booking</title>
-<style>
-:root{--navy:#0a1f44;--navy2:#0d2b5c;--yellow:#ffc107;--yellow2:#ffb300;--muted:#5b6b82;--line:#e6ebf2}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAHZADA EXPRESS — Online Ticket Booking</title><style>
+:root{--navy:#071c3f;--navy2:#0d2b5c;--yellow:#ffc400;--muted:#5b6b82;--line:#e6ebf2}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif}
-body{background:#fff;color:#10233f}
-.topbar{background:#fff;color:var(--navy);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 14px rgba(10,31,68,.08);position:sticky;top:0;z-index:20}
-.logo{font-size:23px;font-weight:900;letter-spacing:.3px;color:var(--navy)}
-.logo span{color:var(--yellow2)}
-.se-logo{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border:3px solid var(--yellow);border-radius:12px;background:var(--navy);color:#fff;font-style:italic;font-weight:900;font-size:25px;letter-spacing:-4px;margin-right:10px;vertical-align:middle}
-.se-logo b{color:var(--yellow)}
-nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px}
-nav a:hover{color:var(--yellow2)}
-.adminbtn{background:var(--yellow);color:var(--navy)!important;border-radius:8px;padding:10px 16px!important;font-weight:900}
-.cancelbtn{color:#dc2626!important}
-.hero{color:#fff;text-align:left;padding:76px 20px 96px;background-size:cover;background-position:center 62%;background-color:var(--navy)}
-.hero-inner{max-width:1100px;margin:0 auto}
-.hero .safe{color:var(--yellow);font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase}
-.hero h1{font-size:54px;line-height:1.08;margin-top:12px;max-width:640px}
-.hero h1 span{color:var(--yellow)}
-.hero p{opacity:.95;margin-top:14px;font-size:18px;max-width:560px;line-height:1.6}
-#announcement{font-weight:800;color:var(--yellow)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px 50px}
-.booking{background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(10,31,68,.16);padding:22px;margin-top:-52px;position:relative;border:1px solid var(--line)}
-.booking h2{font-size:22px;margin-bottom:6px;color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-label{display:block;margin-top:12px;font-weight:700;font-size:14px;color:var(--navy)}
-select,input{width:100%;padding:13px;border-radius:9px;border:1px solid #d5dde8;background:#fff;color:#10233f;margin-top:7px;font-size:16px}
-.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;border:none;border-radius:9px;padding:14px 26px;font-size:16px;cursor:pointer;text-decoration:none;margin-top:16px;box-shadow:0 6px 16px rgba(255,193,7,.35)}
-.btn:hover{background:var(--yellow2)}
-.section{margin-top:52px}
-.kicker{color:var(--yellow2);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:1.5px}
-.section h2{font-size:32px;margin:7px 0 18px;color:var(--navy)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(10,31,68,.10);border:1px solid var(--line)}
-.card .img{height:190px;background:var(--navy) center 62%/cover no-repeat}
-.card .body{padding:18px}
-.route{font-size:21px;font-weight:900;color:var(--navy)}
-.badge{display:inline-block;background:var(--yellow);color:var(--navy);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;margin-left:8px;vertical-align:middle}
-.badge.nonac{background:#e2e8f0;color:var(--navy)}
-.features{color:var(--muted);margin-top:10px;line-height:1.8;font-size:15px}
-.fare{margin-top:12px;font-size:15px;color:#374151}
-.fare b{font-size:24px;color:var(--navy)}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.why .card .body{padding:22px}
-.why h3{font-size:19px;margin-bottom:8px;color:var(--navy)}
-.why p{color:var(--muted);line-height:1.7}
-.icon{width:52px;height:52px;border-radius:14px;background:#fff7db;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
-.dark{background:var(--navy);color:#fff;border-radius:20px;padding:34px 26px;margin-top:52px}
-.dark h2{color:#fff}.dark .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}
-.dark .why p{color:#dbe6f5}.dark .why h3{color:var(--yellow)}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-.faq summary{font-weight:800;color:var(--navy);cursor:pointer}
-.faq p{color:var(--muted);margin-top:8px;line-height:1.7}
-.note{background:var(--navy);color:#fff;border-radius:16px;padding:20px;line-height:1.7;margin-top:36px;border-left:6px solid var(--yellow)}
-footer{background:var(--navy);color:#cbd8ea;text-align:center;padding:34px 16px;line-height:1.9}
-footer b{color:#fff}footer .yl{color:var(--yellow);font-weight:900}
-@media(max-width:640px){.hero h1{font-size:38px}.hero{padding:52px 16px 84px}.logo{font-size:19px}}
-</style>
-</head>
-<body>
-<div class="topbar">
-<div class="logo"><span class="se-logo">S<b>E</b></span><img id="logoImg" alt="SHAHZADA EXPRESS bus" style="width:64px;height:44px;object-fit:cover;object-position:center 62%;border-radius:8px;vertical-align:middle;margin-right:10px">SHAHZADA <span>EXPRESS</span></div>
-<nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-<a href="#booking">Book Ticket</a>
-<a href="#routes">Routes</a>
-<a href="#destinations">Destinations</a>
-<a href="#rating">Rating</a>
-<a href="#support">Support</a>
-<a class="cancelbtn" href="#checkbooking">Cancel Seat</a>
-<a class="adminbtn" href="admin.html">🔐 Admin Panel</a>
-</nav>
-</div>
-<header class="hero"><div class="hero-inner"><div class="safe">Safe &bull; Comfortable &bull; On Time</div>
-<h1 id="siteName">Your Journey,<br><span>Our Priority</span></h1><p>Book bus tickets online for a hassle-free, comfortable and safe travel experience with SHAHZADA EXPRESS.</p>
-<p id="tagline">Online Ticket Booking</p>
-<p id="announcement"></p></div></header>
-<div class="wrap">
-<div class="booking" id="booking">
-<h2>🎫 Book Your Ticket</h2><p style="color:#5b6b82">Select route, date and seat — confirm in minutes.</p>
-<div class="grid">
-<div><label>Select Route</label><select id="route"></select></div>
-<div><label>Travel Date</label><input type="date" id="date"></div>
-<div><label>Your Name</label><input type="text" id="name" placeholder="Enter your name"></div>
-<div><label>Mobile Number (Only WhatsApp)</label><input type="tel" id="mobile" placeholder="03xx-xxxxxxx"></div>
-<div><label>Payment</label><select id="payment" onchange="showPayNumber()"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
-</div>
-<div id="payNumber" style="margin-top:10px;font-weight:800"></div>
-<label>Select Your Seats</label>
-<div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
-<div style="margin-top:8px;font-size:14px">⬜ Available   🟩 Selected   🟥 Booked</div>
-<button class="btn" id="bookBtn" onclick="book()">Confirm Booking & Get WhatsApp Receipt</button>
-<div id="bookMsg" style="margin-top:12px;font-weight:700;line-height:1.8"></div>
-</div>
-
-<div class="section" id="routes">
-<div class="kicker">At your service with quality travel</div>
-<h2>❄️ AC Coach Routes</h2>
-<div class="cards" id="acBuses"></div>
-</div>
-
-<div class="section">
-<div class="kicker">Budget friendly travel</div>
-<h2>🚌 Non-AC Routes</h2>
-<div class="cards" id="nonacBuses"></div>
-</div>
-
-<div class="section">
-<div class="kicker">Why travel with us</div>
-<h2>Safe, Comfortable & On Time</h2>
-<div class="why">
-<div class="card"><div class="body"><div class="icon">🛡️</div><h3>Safe &amp; Reliable</h3><p>Your safe and secure travel is our first priority. We ensure a healthy journey for every passenger.</p></div></div>
-<div class="card"><div class="body"><div class="icon">💺</div><h3>Comfortable Seats</h3><p>Relax in comfortable seats with air conditioning and a smooth ride to your destination.</p></div></div>
-<div class="card"><div class="body"><div class="icon">📞</div><h3>24/7 Support</h3><p>Our team is available anytime on WhatsApp to help with your booking and travel questions.</p></div></div>
-</div>
-</div>
-
-
-<div class="section" id="destinations">
-<div class="kicker">Uncover your travel diaries</div>
-<h2>Popular Destinations</h2>
-<div class="cards">
-<div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all SHAHZADA EXPRESS routes.</div><a class="btn" href="#booking">Book Now</a></div></div>
-<div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM from Karachi.</div><a class="btn" href="#booking" onclick="pickCity('Khan Bela')">Book Now</a></div></div>
-<div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM from Karachi.</div><a class="btn" href="#booking" onclick="pickCity('Khanpur')">Book Now</a></div></div>
-</div>
-</div>
-
-<div class="section">
-<div class="kicker">Manage your tickets hassle-free</div>
-<h2>Easy Booking & Support</h2>
-<div class="why">
-<div class="card"><div class="body"><h3>🎫 Easy Online Booking</h3><p>Book your seat in minutes from this website. Your booking is confirmed on WhatsApp.</p></div></div>
-<div class="card"><div class="body"><h3>↩️ Refund Policy</h3><p>Plans changed? Contact us on WhatsApp before departure for refund and exchange help.</p></div></div>
-<div class="card"><div class="body"><h3>📍 Bus Tracking</h3><p>Ask us on WhatsApp and we will share your bus location and arrival updates.</p></div></div>
-</div>
-</div>
-
-<div class="section"><div class="kicker">Our Services</div><h2>More Than Just a Ride</h2><div class="why">
-<div class="card"><div class="body"><div class="icon">🎫</div><h3>Online Ticket Booking</h3><p>Book anytime, anywhere in just a few clicks.</p></div></div>
-<div class="card"><div class="body"><div class="icon">📍</div><h3>Live Bus Tracking</h3><p>Track your bus in real time and stay updated on WhatsApp.</p></div></div>
-<div class="card"><div class="body"><div class="icon">💳</div><h3>Multiple Payment Options</h3><p>Cash at Terminal, JazzCash, EasyPaisa and UPaisa.</p></div></div>
-<div class="card"><div class="body"><div class="icon">↩️</div><h3>Flexible Cancellations</h3><p>Cancel your seat online with your booking code.</p></div></div>
+body{background:#fff;color:#10233f} .wrap{max-width:1180px;margin:auto;padding:0 18px}
+.topbar{background:#fff;box-shadow:0 2px 14px rgba(7,28,63,.08);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--navy)} .logo span{color:#e6a800}
+.se-logo{display:inline-flex;width:48px;height:48px;border:3px solid var(--yellow);border-radius:12px;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-style:italic;font-size:24px;letter-spacing:-4px}.se-logo b{color:var(--yellow)}
+#logoImg{width:62px;height:42px;object-fit:cover;border-radius:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center} nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;padding:9px 10px}
+.bookbtn{background:var(--yellow);border-radius:8px;font-weight:900!important} .cancelbtn{color:#dc2626!important}
+.hero{color:#fff;background:var(--navy) center 62%/cover no-repeat;padding:84px 0 130px}
+.safe{color:var(--yellow);letter-spacing:3px;font-weight:800;font-size:13px}
+.hero h1{font-size:60px;line-height:1.05;margin:14px 0;max-width:650px}.hero h1 span{color:var(--yellow)}
+.hero p{font-size:18px;line-height:1.65;max-width:560px;opacity:.96} #announcement{color:var(--yellow);font-weight:800;margin-top:10px}
+.booking{background:#fff;border-radius:18px;box-shadow:0 20px 48px rgba(7,28,63,.18);padding:24px;margin-top:-76px;position:relative;border:1px solid var(--line)}
+.tabs{display:flex;gap:24px;font-weight:800;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:6px}.tabs .on{color:#e6a800;border-bottom:3px solid var(--yellow);padding-bottom:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;margin-top:14px;font-weight:700;font-size:14px;color:var(--navy)}
+select,input{width:100%;padding:13px;border:1px solid #d5dde8;border-radius:9px;margin-top:7px;font-size:16px;background:#fff}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:900;border:0;border-radius:9px;padding:14px 26px;font-size:16px;cursor:pointer;text-decoration:none;margin-top:16px}
+.section{padding:64px 0 6px}.kicker{color:#e6a800;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+h2{font-size:36px;color:var(--navy);margin:8px 0 14px;line-height:1.15}.sub{color:var(--muted);line-height:1.7;max-width:640px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.roundimg{height:360px;border-radius:28px;background:var(--navy) center 62%/cover no-repeat;position:relative;box-shadow:22px 22px 0 var(--yellow)}
+.roundimg.city{box-shadow:-22px 22px 0 var(--yellow)}
+.badgefloat{position:absolute;left:18px;bottom:18px;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px rgba(7,28,63,.09)}
+.card .img{height:175px;background:var(--navy) center 62%/cover no-repeat}.card .body{padding:18px}
+.route{font-size:20px;font-weight:900;color:var(--navy)}.badge{background:var(--yellow);border-radius:999px;padding:2px 10px;font-size:12px;margin-left:6px}.badge.nonac{background:#e2e8f0}
+.features{color:var(--muted);line-height:1.8;margin-top:9px}.fare{margin-top:10px}.fare b{font-size:24px;color:var(--navy)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:30px}
+.feat .card .body{padding:22px}.icon{width:52px;height:52px;border-radius:14px;background:#fff6d6;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px}
+.feat h3,.svc h3{color:var(--navy);margin-bottom:7px}.feat p,.svc p{color:var(--muted);line-height:1.65}
+.svc{display:grid;gap:14px;margin-top:22px}.svc .row{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(7,28,63,.06)}
+.dark{background:var(--navy);color:#fff;margin-top:64px;padding:58px 0}.dark h2{color:#fff}
+.dark .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff}.dark .features{color:#dbe6f5}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0;background:#fff}.faq summary{font-weight:800;color:var(--navy);cursor:pointer}.faq p{color:var(--muted);margin-top:8px;line-height:1.7}
+.cta{background:linear-gradient(90deg,rgba(7,28,63,.94),rgba(7,28,63,.55)),var(--navy);color:#fff;border-radius:22px;padding:42px;margin:56px 0;background-size:cover;background-position:center 62%}
+.cta h2{color:#fff}.stats{display:flex;gap:34px;margin-top:22px;flex-wrap:wrap}.stats b{font-size:28px;color:var(--yellow);display:block}
+footer{background:#05152f;color:#cbd8ea;padding:48px 0 30px;line-height:1.9;margin-top:56px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}footer b{color:#fff}footer a{color:#cbd8ea;text-decoration:none;display:block}
+@media(max-width:760px){.split{grid-template-columns:1fr}.hero h1{font-size:40px}.roundimg{height:260px}}
+</style></head><body id="top">
+<div class="topbar"><div class="wrap">
+<div class="logo"><span class="se-logo">S<b>E</b></span><img id="logoImg" alt="bus">SHAHZADA <span>EXPRESS</span></div>
+<nav><a href="#top">Home</a><a href="#routes">Routes</a><a href="#about">About</a><a href="#services">Services</a><a href="#support">Contact</a><a href="admin.html">Login</a><a class="cancelbtn" href="#checkbooking">Cancel Seat</a><a class="bookbtn" href="#booking">Book Ticket</a></nav>
 </div></div>
-<div class="dark" id="rating">
-<div class="kicker">Our testimonials</div>
-<h2>What Our Travelers Say<br>Real Stories. Happy Travelers.</h2>
-<div class="why">
-<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Comfortable seats and on-time departure. Best service on this route."</p></div></div>
-<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Booking on WhatsApp was very easy, seat confirmed in minutes."</p></div></div>
-<div class="card"><div class="body"><h3>⭐⭐⭐⭐⭐</h3><p>"Clean AC coach and polite staff. Highly recommended."</p></div></div>
-</div>
+<header class="hero"><div class="wrap"><div class="safe">SAFE • COMFORTABLE • ON TIME</div>
+<h1 id="siteName">Your Journey,<br><span>Our Priority</span></h1>
+<p>Book bus tickets online for a hassle-free, comfortable and safe travel experience across the country with SHAHZADA EXPRESS.</p>
+<p id="tagline" style="font-weight:800;margin-top:10px">Online Ticket Booking</p><p id="announcement"></p></div></header>
+<div class="wrap">
+<div class="booking" id="booking"><div class="tabs"><span class="on">One Way</span><span>Round Trip</span></div>
+<div class="grid">
+<div><label>From / Select Route</label><select id="route"></select></div>
+<div><label>To / Travel Date</label><input type="date" id="date"></div>
+<div><label>Your Name</label><input id="name" placeholder="Enter your name"></div>
+<div><label>Mobile Number (Only WhatsApp)</label><input id="mobile" placeholder="03xx-xxxxxxx"></div>
+<div><label>Payment</label><select id="payment" onchange="showPayNumber()"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
+</div><div id="payNumber" style="margin-top:10px;font-weight:800"></div>
+<label>Select Your Seats</label><div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
+<div style="margin-top:8px;font-size:14px">⬜ Available &nbsp; 🟩 Selected &nbsp; 🟥 Booked</div>
+<button class="btn" id="bookBtn" onclick="book()">Search Buses — Confirm Booking & WhatsApp Receipt</button>
+<div id="bookMsg" style="margin-top:12px;font-weight:700;line-height:1.8"></div></div>
+
+<section class="section" id="about"><div class="split"><div>
+<div class="kicker">Why Choose Us</div><h2>Travel Smarter with<br>SHAHZADA EXPRESS</h2>
+<p class="sub">We make your journey easier, safer and more comfortable with modern buses, trusted service and a seamless booking experience.</p>
+<a class="btn" href="#booking">Book Now</a></div>
+<div class="roundimg busbg"><div class="badgefloat">🚌 Comfort on Every Mile</div></div></div>
+<div class="feat">
+<div class="card"><div class="body"><div class="icon">🛡️</div><h3>Safe & Reliable</h3><p>Trusted drivers and secure travel.</p></div></div>
+<div class="card"><div class="body"><div class="icon">💺</div><h3>Comfortable Seats</h3><p>AC, spacious and clean buses.</p></div></div>
+<div class="card"><div class="body"><div class="icon">🏷️</div><h3>Best Prices</h3><p>Affordable fares with great offers.</p></div></div>
+<div class="card"><div class="body"><div class="icon">📞</div><h3>24/7 Support</h3><p>We are always here to help you.</p></div></div>
+</div></section>
+
+<section class="section" id="routes"><div class="kicker">Popular Routes</div><h2>Top Bus Routes</h2>
+<p class="sub">Explore the most popular destinations and book your seat in just a few clicks.</p>
+<h3 style="margin-top:24px;color:var(--navy)">❄️ AC Coach</h3><div class="cards" id="acBuses"></div>
+<h3 style="margin-top:30px;color:var(--navy)">🚌 Non-AC</h3><div class="cards" id="nonacBuses"></div></section>
+
+<section class="section"><div class="kicker">Our Featured Buses</div><h2>Choose from the Best</h2>
+<p class="sub">Travel in style with our top-rated coaches from trusted service.</p>
+<div class="cards">
+<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA AC Coach</div><div class="features">⭐ 4.9 &nbsp; Karachi → Khan Bela • 8:00 PM</div><a class="btn" href="#booking">Book Now</a></div></div>
+<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA AC Coach</div><div class="features">⭐ 4.8 &nbsp; Karachi → Khanpur • 10:00 PM</div><a class="btn" href="#booking">Book Now</a></div></div>
+<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA Non-AC</div><div class="features">⭐ 4.7 &nbsp; Budget friendly travel</div><a class="btn" href="#booking">Book Now</a></div></div>
+<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA Express</div><div class="features">⭐ 4.9 &nbsp; Safe • Comfortable • On Time</div><a class="btn" href="#booking">Book Now</a></div></div>
+</div></section>
 </div>
 
-<div class="section faq"><div class="kicker">Frequently Asked Questions</div><h2>Quick Answers</h2>
-<details><summary>How can I book a bus ticket?</summary><p>Select your route and date above, choose your seat, fill name and WhatsApp number, then confirm. Your receipt opens on WhatsApp.</p></details>
+<section class="section" id="services"><div class="wrap"><div class="split"><div>
+<div class="kicker">Our Services</div><h2>More Than Just a Ride</h2>
+<p class="sub">We offer a complete travel solution with a range of services to make your journey better.</p>
+<div class="svc">
+<div class="row"><div class="icon">🎫</div><div><h3>Online Ticket Booking</h3><p>Book anytime, anywhere in just a few clicks.</p></div></div>
+<div class="row"><div class="icon">📍</div><div><h3>Live Bus Tracking</h3><p>Track your bus in real time and stay updated.</p></div></div>
+<div class="row"><div class="icon">💳</div><div><h3>Multiple Payment Options</h3><p>Cash, JazzCash, EasyPaisa and UPaisa.</p></div></div>
+<div class="row"><div class="icon">↩️</div><div><h3>Flexible Cancellations</h3><p>Cancel your seat online with your booking code.</p></div></div>
+</div></div>
+<div class="roundimg city busbg"><div class="badgefloat">More Destinations,<br>More Stories ✈️</div></div>
+</div></div></section>
+
+<div class="wrap">
+<section class="section" id="destinations"><div class="kicker">Top Destinations</div><h2>Explore Popular Destinations</h2>
+<p class="sub">Discover amazing places and plan your next trip with ease.</p>
+<div class="cards">
+<div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all routes.</div><a class="btn" href="#booking">Book Now</a></div></div>
+<div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM.</div><a class="btn" href="#booking" onclick="pickCity('Khan Bela')">Book Now</a></div></div>
+<div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM.</div><a class="btn" href="#booking" onclick="pickCity('Khanpur')">Book Now</a></div></div>
+<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA EXPRESS</div><div class="features">Your Journey, Our Priority.</div><a class="btn" href="#booking">Book Now</a></div></div>
+</div></section>
+</div>
+
+<section class="dark" id="rating"><div class="wrap"><div class="kicker">What Our Travelers Say</div>
+<h2>Real Stories. Happy Travelers.</h2><p style="color:#dbe6f5">Don't just take our word for it — here's what our customers have to say about their experience.</p>
+<div class="cards">
+<div class="card"><div class="body"><div class="route" style="color:#ffc400">⭐⭐⭐⭐⭐</div><div class="features">"Booking my bus ticket through SHAHZADA EXPRESS was so easy! The journey was comfortable, on time, and the staff was very helpful. Highly recommended!"</div><div class="features"><b style="color:#fff">Happy Traveler</b><br>Karachi → Khan Bela</div></div></div>
+<div class="card"><div class="body"><div class="route" style="color:#ffc400">⭐⭐⭐⭐⭐</div><div class="features">"Comfortable seats and on-time departure. Best service on this route."</div><div class="features"><b style="color:#fff">Happy Traveler</b><br>Karachi → Khanpur</div></div></div>
+<div class="card"><div class="body"><div class="route" style="color:#ffc400">⭐⭐⭐⭐⭐</div><div class="features">"Clean AC coach and polite staff. Highly recommended."</div><div class="features"><b style="color:#fff">Happy Traveler</b></div></div></div>
+</div></div></section>
+
+<div class="wrap">
+<section class="section faq"><div class="kicker">Frequently Asked Questions</div><h2>Quick Answers</h2>
+<details><summary>How can I book a bus ticket?</summary><p>Select route and date, choose your seat, fill name and WhatsApp number, then confirm. Receipt opens on WhatsApp.</p></details>
 <details><summary>What payment methods do you accept?</summary><p>Cash at Terminal, JazzCash, EasyPaisa and UPaisa (0337-2312248).</p></details>
-<details><summary>Can I cancel or reschedule my ticket?</summary><p>Yes — use Check My Booking / Cancel Seat with your booking code and mobile number, or contact support.</p></details>
-<details><summary>Is it safe to book online?</summary><p>Yes, your booking is saved with a unique code and confirmed on WhatsApp.</p></details>
-<details><summary>How can I track my bus?</summary><p>Ask us on WhatsApp 0337-2312248 and we will share your bus location and arrival updates.</p></details>
-</div>
-<div class="booking" style="margin-top:26px">
-<h2>⭐ Rate Your Journey</h2>
-<div id="stars" style="font-size:34px;cursor:pointer;letter-spacing:4px"></div>
-<div class="grid">
-<div><label>Your Name</label><input id="rateName" placeholder="Enter your name"></div>
-<div><label>Your Review</label><input id="rateText" placeholder="How was your journey?"></div>
-</div>
-<button class="btn" onclick="submitRating()">Submit Rating</button>
-<div id="rateMsg" style="margin-top:10px;font-weight:700"></div>
+<details><summary>Can I cancel or reschedule my ticket?</summary><p>Yes — use Check My Booking / Cancel Seat with booking code and mobile number.</p></details>
+<details><summary>Is it safe to book online?</summary><p>Yes, booking is saved with a unique code and confirmed on WhatsApp.</p></details>
+<details><summary>How can I track my bus?</summary><p>Ask on WhatsApp 0337-2312248 for bus location and arrival updates.</p></details>
+</section>
 
-</div>
-<div class="booking" style="margin-top:26px">
-<h2 id="checkbooking">🧾 Check My Booking / Cancel Seat</h2>
-<div class="grid">
-<div><label>Booking Code</label><input id="checkCode" placeholder="SE-XXXXXX"></div>
-<div><label>Mobile Number (Only WhatsApp)</label><input id="checkMobile" placeholder="03xx-xxxxxxx"></div>
-</div>
+<div class="booking" style="margin-top:36px"><h2 style="font-size:26px">⭐ Rate Your Journey</h2>
+<div id="stars" style="font-size:34px;cursor:pointer;letter-spacing:4px"></div>
+<div class="grid"><div><label>Your Name</label><input id="rateName" placeholder="Enter your name"></div>
+<div><label>Your Review</label><input id="rateText" placeholder="How was your journey?"></div></div>
+<button class="btn" onclick="submitRating()">Submit Rating</button><div id="rateMsg" style="margin-top:10px;font-weight:700"></div></div>
+
+<div class="booking" style="margin-top:26px"><h2 id="checkbooking" style="font-size:26px">🧾 Check My Booking / Cancel Seat</h2>
+<div class="grid"><div><label>Booking Code</label><input id="checkCode" placeholder="SE-XXXXXX"></div>
+<div><label>Mobile Number (Only WhatsApp)</label><input id="checkMobile" placeholder="03xx-xxxxxxx"></div></div>
 <button class="btn" onclick="checkBooking()">Check Ticket</button>
 <button class="btn" style="background:#ef4444;color:#fff" onclick="cancelBooking()">Cancel My Seat</button>
-<div id="checkMsg" style="margin-top:12px;line-height:1.9"></div>
+<div id="checkMsg" style="margin-top:12px;line-height:1.9"></div></div>
+
+<section class="section" id="support"><div class="kicker">24/7 Support</div><h2>📞 Support Number</h2>
+<div class="booking" style="margin-top:0;text-align:center"><div style="font-size:32px;font-weight:900">0337-2312248</div>
+<div style="font-size:22px;font-weight:800">UAN: 0340-0111150</div>
+<a class="btn" href="tel:+923372312248">Call Now</a> <a class="btn" href="tel:+923400111150">Call UAN</a>
+<a class="btn" href="https://wa.me/923372312248" target="_blank">WhatsApp Support</a></div></section>
+
+<div class="cta busbg"><div class="kicker">Start Your Journey Today</div><h2>Book Your Bus Ticket<br>in Minutes</h2>
+<p>Fast, Easy, Secure.</p><a class="btn" href="#booking">Book Now →</a>
+<div class="stats"><div><b>1M+</b>Happy Travelers</div><div><b>500+</b>Routes Covered</div><div><b>200+</b>Buses Available</div></div></div>
 </div>
-<div class="section" id="support">
-<div class="kicker">24/7 Support</div>
-<h2>📞 Support Number</h2>
-<div class="booking" style="margin-top:0;text-align:center">
-<div style="font-size:30px;font-weight:900">0337-2312248</div>
-<div style="font-size:22px;font-weight:800;margin-top:6px">UAN: 0340-0111150</div>
-<a class="btn" href="tel:+923372312248">Call Now</a>
-<a class="btn" href="tel:+923400111150">Call UAN</a>
-<a class="btn" href="https://wa.me/923372312248" target="_blank">WhatsApp Support</a>
-</div>
-</div>
-<div class="note">Your booking request will be sent on WhatsApp, and your seat will be confirmed there. Please arrive at the terminal on time before departure.</div>
-</div>
-<footer>
-<b>SHAHZADA <span class="yl">EXPRESS</span></b> — Your Journey, Our Priority<br>Karachi → Khan Bela 8:00 PM AC &bull; Karachi → Khanpur 10:00 PM AC<br>Support: 0337-2312248 &bull; UAN: 0340-0111150<br>
-Powered by LEGEND WARRAICH
-</footer>
+<footer><div class="wrap"><div class="fgrid">
+<div><b>SHAHZADA EXPRESS</b><br>Your Journey, Our Priority. Safe, comfortable and on-time travel.</div>
+<div><b>Quick Links</b><a href="#top">Home</a><a href="#routes">Routes</a><a href="#about">About</a><a href="#services">Services</a></div>
+<div><b>Support</b><a href="#support">Contact</a><a href="#checkbooking">Cancel Seat</a><a href="admin.html">Admin Panel</a></div>
+<div><b>Contact</b><br>0337-2312248<br>UAN: 0340-0111150<br>Karachi → Khan Bela 8:00 PM AC<br>Karachi → Khanpur 10:00 PM AC</div>
+</div><div style="text-align:center;margin-top:28px">Powered by LEGEND WARRAICH</div></div></footer>
 <script src="bus.js"></script>
 <script src="cities.js"></script>
 <script>
@@ -242,7 +203,7 @@ function pickRoute(el){
   for(const o of sel.options){ if(o.text===el.dataset.route) sel.value=o.value||o.text; }
   window.scrollTo({top:0,behavior:'smooth'});
 }
-if(window.BUS_IMG){document.getElementById('logoImg').src=window.BUS_IMG;
+if(window.BUS_IMG){document.getElementById('logoImg').src=window.BUS_IMG;document.querySelectorAll('.busbg').forEach(e=>e.style.backgroundImage='url('+window.BUS_IMG+')');
 document.querySelector('.hero').style.backgroundImage='linear-gradient(90deg,rgba(10,31,68,.92),rgba(10,31,68,.45)),url('+window.BUS_IMG+')';}
 document.querySelectorAll('[data-city]').forEach(el=>{if(window.CITY_IMG&&window.CITY_IMG[el.dataset.city])el.style.backgroundImage='url('+window.CITY_IMG[el.dataset.city]+')';});
 let myStars=5;
