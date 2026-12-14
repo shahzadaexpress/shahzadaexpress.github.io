@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel — SHAHZADA EXPRESS</title>
+<title>𝗔𝗱𝗺𝗶𝗻 𝗣𝗮𝗻𝗲𝗹 — 𝗦𝗛𝗔𝗛𝗭𝗔𝗗𝗔 𝗘𝗫𝗣𝗥𝗘𝗦𝗦</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{background:#0b1220;color:#eef2ff}
@@ -22,44 +22,44 @@ input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155
 </head>
 <body>
 <div class="wrap">
-<h1>🔐 Admin Panel — SHAHZADA EXPRESS</h1>
+<h1>🔐 𝗔𝗱𝗺𝗶𝗻 𝗣𝗮𝗻𝗲𝗹 — 𝗦𝗛𝗔𝗛𝗭𝗔𝗗𝗔 𝗘𝗫𝗣𝗥𝗘𝗦𝗦</h1>
 <div class="card" id="loginCard">
-<label id="pwLabel">Admin Password</label>
+<label id="pwLabel">𝗔𝗱𝗺𝗶𝗻 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱</label>
 <input type="password" id="password" placeholder="Enter password">
-<button class="btn" id="loginBtn" onclick="login()">Login</button>
+<button class="btn" id="loginBtn" onclick="login()">𝗟𝗼𝗴𝗶𝗻</button>
 <div class="msg" id="loginMsg"></div>
 </div>
 <div id="panel" style="display:none">
-<div class="card"><h3>🧾 Bookings (Ticket / Payment)</h3><div id="bookings" class="msg">No bookings yet.</div></div>
-<div class="card"><h3>⭐ Ratings</h3><div id="ratings" class="msg">No ratings yet.</div></div>
-<div class="card"><h3>🔔 Admin Panel Alerts</h3><div id="alerts" class="msg">No alerts yet.</div></div>
+<div class="card"><h3>🧾 𝗕𝗼𝗼𝗸𝗶𝗻𝗴𝘀 (𝗧𝗶𝗰𝗸𝗲𝘁 / 𝗣𝗮𝘆𝗺𝗲𝗻𝘁)</h3><div id="bookings" class="msg">𝗡𝗼 𝗯𝗼𝗼𝗸𝗶𝗻𝗴𝘀 𝘆𝗲𝘁.</div></div>
+<div class="card"><h3>⭐ 𝗥𝗮𝘁𝗶𝗻𝗴𝘀</h3><div id="ratings" class="msg">𝗡𝗼 𝗿𝗮𝘁𝗶𝗻𝗴𝘀 𝘆𝗲𝘁.</div></div>
+<div class="card"><h3>🔔 𝗔𝗱𝗺𝗶𝗻 𝗣𝗮𝗻𝗲𝗹 𝗔𝗹𝗲𝗿𝘁𝘀</h3><div id="alerts" class="msg">𝗡𝗼 𝗮𝗹𝗲𝗿𝘁𝘀 𝘆𝗲𝘁.</div></div>
 <div class="card">
-<h3>Website Settings</h3>
-<label>Site Name</label><input id="siteName">
-<label>Tagline</label><input id="tagline">
-<label>Announcement (top note)</label><input id="announcement" placeholder="e.g. Eid special discount">
-<label>WhatsApp Number (with country code)</label><input id="whatsapp">
-<label>Online Booking</label>
-<select id="bookingOpen"><option value="true">Open</option><option value="false">Closed</option></select>
+<h3>𝗪𝗲𝗯𝘀𝗶𝘁𝗲 𝗦𝗲𝘁𝘁𝗶𝗻𝗴𝘀</h3>
+<label>𝗦𝗶𝘁𝗲 𝗡𝗮𝗺𝗲</label><input id="siteName">
+<label>𝗧𝗮𝗴𝗹𝗶𝗻𝗲</label><input id="tagline">
+<label>𝗔𝗻𝗻𝗼𝘂𝗻𝗰𝗲𝗺𝗲𝗻𝘁 (𝘁𝗼𝗽 𝗻𝗼𝘁𝗲)</label><input id="announcement" placeholder="e.g. Eid special discount">
+<label>𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽 𝗡𝘂𝗺𝗯𝗲𝗿 (𝘄𝗶𝘁𝗵 𝗰𝗼𝘂𝗻𝘁𝗿𝘆 𝗰𝗼𝗱𝗲)</label><input id="whatsapp">
+<label>𝗢𝗻𝗹𝗶𝗻𝗲 𝗕𝗼𝗼𝗸𝗶𝗻𝗴</label>
+<select id="bookingOpen"><option value="true">𝗢𝗽𝗲𝗻</option><option value="false">𝗖𝗹𝗼𝘀𝗲𝗱</option></select>
 </div>
 <div class="card">
-<h3>❄️ AC Buses</h3>
+<h3>❄️ 𝗔𝗖 𝗕𝘂𝘀𝗲𝘀</h3>
 <div id="acBuses"></div>
-<button class="btn gray" onclick="addBus('AC')">+ Add AC Bus</button>
+<button class="btn gray" onclick="addBus('AC')">+ 𝗔𝗱𝗱 𝗔𝗖 𝗕𝘂𝘀</button>
 </div>
 <div class="card">
-<h3>🚌 Non-AC Buses</h3>
+<h3>🚌 𝗡𝗼𝗻-𝗔𝗖 𝗕𝘂𝘀𝗲𝘀</h3>
 <div id="nonacBuses"></div>
-<button class="btn gray" onclick="addBus('Non-AC')">+ Add Non-AC Bus</button>
+<button class="btn gray" onclick="addBus('Non-AC')">+ 𝗔𝗱𝗱 𝗡𝗼𝗻-𝗔𝗖 𝗕𝘂𝘀</button>
 </div>
 <div class="card">
-<h3>🔑 Change Password</h3>
-<label>New Password</label>
+<h3>🔑 𝗖𝗵𝗮𝗻𝗴𝗲 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱</h3>
+<label>𝗡𝗲𝘄 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱</label>
 <input type="password" id="newPassword" placeholder="Enter new password">
-<button class="btn gray" onclick="changePassword()">Set New Password</button>
+<button class="btn gray" onclick="changePassword()">𝗦𝗲𝘁 𝗡𝗲𝘄 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱</button>
 <div class="msg" id="pwMsg"></div>
 </div>
-<button class="btn" onclick="save()">💾 Save All</button>
+<button class="btn" onclick="save()">💾 𝗦𝗮𝘃𝗲 𝗔𝗹𝗹</button>
 <div class="msg" id="saveMsg"></div>
 </div>
 </div>
