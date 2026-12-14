@@ -46,78 +46,44 @@ footer{background:#05152f;color:#cbd8ea;padding:48px 0 30px;line-height:1.9;marg
 </style></head><body id="top">
 <div class="topbar"><div class="wrap">
 <div class="logo"><span class="se-logo">S<b>E</b></span><img id="logoImg" alt="bus">SHAHZADA <span>EXPRESS</span></div>
-<nav><a href="#top">Home</a><a href="#routes">Routes</a><a href="#about">About</a><a href="#services">Services</a><a href="#support">Contact</a><a href="admin.html">Login</a><a class="cancelbtn" href="#checkbooking">Cancel Seat</a><a class="bookbtn" href="#booking">Book Ticket</a></nav>
+<nav><a href="#booking">Book Ticket</a><a href="#routes">Routes</a><a href="#destinations">Destinations</a><a href="#rating">Rating</a><a href="#support">Support</a><a class="cancelbtn" href="#checkbooking">Cancel Seat</a><a class="bookbtn" href="admin.html">Admin Panel</a></nav>
 </div></div>
-<header class="hero"><div class="wrap"><div class="safe">SAFE • COMFORTABLE • ON TIME</div>
-<h1 id="siteName">Your Journey,<br><span>Our Priority</span></h1>
-<p>Book bus tickets online for a hassle-free, comfortable and safe travel experience across the country with SHAHZADA EXPRESS.</p>
+<header class="hero"><div class="wrap">
+<h1 id="siteName">Travel in Comfort with<br><span>SHAHZADA EXPRESS</span></h1>
 <p id="tagline" style="font-weight:800;margin-top:10px">Online Ticket Booking</p><p id="announcement"></p></div></header>
 <div class="wrap">
-<div class="booking" id="booking"><div class="tabs"><span class="on">One Way</span><span>Round Trip</span></div>
-<div class="grid">
-<div><label>From / Select Route</label><select id="route"></select></div>
-<div><label>To / Travel Date</label><input type="date" id="date"></div>
+<div class="booking" id="booking"><div class="grid">
+<div><label>Select Route</label><select id="route"></select></div>
+<div><label>Travel Date</label><input type="date" id="date"></div>
 <div><label>Your Name</label><input id="name" placeholder="Enter your name"></div>
 <div><label>Mobile Number (Only WhatsApp)</label><input id="mobile" placeholder="03xx-xxxxxxx"></div>
 <div><label>Payment</label><select id="payment" onchange="showPayNumber()"><option>Cash at Terminal</option><option>JazzCash</option><option>EasyPaisa</option><option>UPaisa</option></select></div>
 </div><div id="payNumber" style="margin-top:10px;font-weight:800"></div>
 <label>Select Your Seats</label><div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
 <div style="margin-top:8px;font-size:14px">⬜ Available &nbsp; 🟩 Selected &nbsp; 🟥 Booked</div>
-<button class="btn" id="bookBtn" onclick="book()">Search Buses — Confirm Booking & WhatsApp Receipt</button>
+<button class="btn" id="bookBtn" onclick="book()">Confirm Booking & WhatsApp Receipt</button>
 <div id="bookMsg" style="margin-top:12px;font-weight:700;line-height:1.8"></div></div>
 
-<section class="section" id="about"><div class="split"><div>
-<div class="kicker">Why Choose Us</div><h2>Travel Smarter with<br>SHAHZADA EXPRESS</h2>
-<p class="sub">We make your journey easier, safer and more comfortable with modern buses, trusted service and a seamless booking experience.</p>
-<a class="btn" href="#booking">Book Now</a></div>
-<div class="roundimg busbg"><div class="badgefloat">🚌 Comfort on Every Mile</div></div></div>
-<div class="feat">
-<div class="card"><div class="body"><div class="icon">🛡️</div><h3>Safe & Reliable</h3><p>Trusted drivers and secure travel.</p></div></div>
-<div class="card"><div class="body"><div class="icon">💺</div><h3>Comfortable Seats</h3><p>AC, spacious and clean buses.</p></div></div>
-<div class="card"><div class="body"><div class="icon">🏷️</div><h3>Best Prices</h3><p>Affordable fares with great offers.</p></div></div>
-<div class="card"><div class="body"><div class="icon">📞</div><h3>24/7 Support</h3><p>We are always here to help you.</p></div></div>
-</div></section>
-
-<section class="section" id="routes"><div class="kicker">Popular Routes</div><h2>Top Bus Routes</h2>
-<p class="sub">Explore the most popular destinations and book your seat in just a few clicks.</p>
+<section class="section" id="routes"><h2>🚌 Our Routes</h2>
 <h3 style="margin-top:24px;color:var(--navy)">❄️ AC Coach</h3><div class="cards" id="acBuses"></div>
 <h3 style="margin-top:30px;color:var(--navy)">🚌 Non-AC</h3><div class="cards" id="nonacBuses"></div></section>
 
-<section class="section"><div class="kicker">Our Featured Buses</div><h2>Choose from the Best</h2>
-<p class="sub">Travel in style with our top-rated coaches from trusted service.</p>
-<div class="cards">
-<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA AC Coach</div><div class="features">⭐ 4.9 &nbsp; Karachi → Khan Bela • 8:00 PM</div><a class="btn" href="#booking">Book Now</a></div></div>
-<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA AC Coach</div><div class="features">⭐ 4.8 &nbsp; Karachi → Khanpur • 10:00 PM</div><a class="btn" href="#booking">Book Now</a></div></div>
-<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA Non-AC</div><div class="features">⭐ 4.7 &nbsp; Budget friendly travel</div><a class="btn" href="#booking">Book Now</a></div></div>
-<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA Express</div><div class="features">⭐ 4.9 &nbsp; Safe • Comfortable • On Time</div><a class="btn" href="#booking">Book Now</a></div></div>
-</div></section>
 </div>
 
-<section class="section" id="services"><div class="wrap"><div class="split"><div>
-<div class="kicker">Our Services</div><h2>More Than Just a Ride</h2>
-<p class="sub">We offer a complete travel solution with a range of services to make your journey better.</p>
-<div class="svc">
-<div class="row"><div class="icon">🎫</div><div><h3>Online Ticket Booking</h3><p>Book anytime, anywhere in just a few clicks.</p></div></div>
-<div class="row"><div class="icon">📍</div><div><h3>Live Bus Tracking</h3><p>Track your bus in real time and stay updated.</p></div></div>
-<div class="row"><div class="icon">💳</div><div><h3>Multiple Payment Options</h3><p>Cash, JazzCash, EasyPaisa and UPaisa.</p></div></div>
-<div class="row"><div class="icon">↩️</div><div><h3>Flexible Cancellations</h3><p>Cancel your seat online with your booking code.</p></div></div>
-</div></div>
-<div class="roundimg city busbg"><div class="badgefloat">More Destinations,<br>More Stories ✈️</div></div>
-</div></div></section>
-
 <div class="wrap">
-<section class="section" id="destinations"><div class="kicker">Top Destinations</div><h2>Explore Popular Destinations</h2>
-<p class="sub">Discover amazing places and plan your next trip with ease.</p>
+<section class="section" id="destinations"><h2>📍 Popular Destinations</h2>
 <div class="cards">
 <div class="card"><div class="img" data-city="karachi"></div><div class="body"><div class="route">Karachi</div><div class="features">Departure city for all routes.</div><a class="btn" href="#booking">Book Now</a></div></div>
 <div class="card"><div class="img" data-city="khanbela"></div><div class="body"><div class="route">Khan Bela</div><div class="features">AC Coach daily at 8:00 PM.</div><a class="btn" href="#booking" onclick="pickCity('Khan Bela')">Book Now</a></div></div>
 <div class="card"><div class="img" data-city="khanpur"></div><div class="body"><div class="route">Khanpur</div><div class="features">AC Coach daily at 10:00 PM.</div><a class="btn" href="#booking" onclick="pickCity('Khanpur')">Book Now</a></div></div>
-<div class="card"><div class="img busbg"></div><div class="body"><div class="route">SHAHZADA EXPRESS</div><div class="features">Your Journey, Our Priority.</div><a class="btn" href="#booking">Book Now</a></div></div>
+</div></section>
+<section class="section"><h2>🎫 Easy Booking & Support</h2><div class="cards">
+<div class="card"><div class="body"><div class="icon">↩️</div><h3>Refund Policy</h3><p class="features">Cancel your seat online with booking code and mobile number. For refund help, contact us on WhatsApp 0337-2312248.</p></div></div>
+<div class="card"><div class="body"><div class="icon">📍</div><h3>Bus Tracking</h3><p class="features">Ask on WhatsApp 0337-2312248 for bus location and arrival updates.</p></div></div>
 </div></section>
 </div>
 
-<section class="dark" id="rating"><div class="wrap"><div class="kicker">What Our Travelers Say</div>
-<h2>Real Stories. Happy Travelers.</h2><p style="color:#dbe6f5">Don't just take our word for it — here's what our customers have to say about their experience.</p>
+<section class="dark" id="testimonials"><div class="wrap"><h2>⭐ What Our Travelers Say</h2>
 <div class="cards">
 <div class="card"><div class="body"><div class="route" style="color:#ffc400">⭐⭐⭐⭐⭐</div><div class="features">"Booking my bus ticket through SHAHZADA EXPRESS was so easy! The journey was comfortable, on time, and the staff was very helpful. Highly recommended!"</div><div class="features"><b style="color:#fff">Happy Traveler</b><br>Karachi → Khan Bela</div></div></div>
 <div class="card"><div class="body"><div class="route" style="color:#ffc400">⭐⭐⭐⭐⭐</div><div class="features">"Comfortable seats and on-time departure. Best service on this route."</div><div class="features"><b style="color:#fff">Happy Traveler</b><br>Karachi → Khanpur</div></div></div>
@@ -125,15 +91,7 @@ footer{background:#05152f;color:#cbd8ea;padding:48px 0 30px;line-height:1.9;marg
 </div></div></section>
 
 <div class="wrap">
-<section class="section faq"><div class="kicker">Frequently Asked Questions</div><h2>Quick Answers</h2>
-<details><summary>How can I book a bus ticket?</summary><p>Select route and date, choose your seat, fill name and WhatsApp number, then confirm. Receipt opens on WhatsApp.</p></details>
-<details><summary>What payment methods do you accept?</summary><p>Cash at Terminal, JazzCash, EasyPaisa and UPaisa (0337-2312248).</p></details>
-<details><summary>Can I cancel or reschedule my ticket?</summary><p>Yes — use Check My Booking / Cancel Seat with booking code and mobile number.</p></details>
-<details><summary>Is it safe to book online?</summary><p>Yes, booking is saved with a unique code and confirmed on WhatsApp.</p></details>
-<details><summary>How can I track my bus?</summary><p>Ask on WhatsApp 0337-2312248 for bus location and arrival updates.</p></details>
-</section>
-
-<div class="booking" style="margin-top:36px"><h2 style="font-size:26px">⭐ Rate Your Journey</h2>
+<div class="booking" id="rating" style="margin-top:36px"><h2 style="font-size:26px">⭐ Rate Your Journey</h2>
 <div id="stars" style="font-size:34px;cursor:pointer;letter-spacing:4px"></div>
 <div class="grid"><div><label>Your Name</label><input id="rateName" placeholder="Enter your name"></div>
 <div><label>Your Review</label><input id="rateText" placeholder="How was your journey?"></div></div>
@@ -152,16 +110,8 @@ footer{background:#05152f;color:#cbd8ea;padding:48px 0 30px;line-height:1.9;marg
 <a class="btn" href="tel:+923372312248">Call Now</a> <a class="btn" href="tel:+923400111150">Call UAN</a>
 <a class="btn" href="https://wa.me/923372312248" target="_blank">WhatsApp Support</a></div></section>
 
-<div class="cta busbg"><div class="kicker">Start Your Journey Today</div><h2>Book Your Bus Ticket<br>in Minutes</h2>
-<p>Fast, Easy, Secure.</p><a class="btn" href="#booking">Book Now →</a>
-<div class="stats"><div><b>1M+</b>Happy Travelers</div><div><b>500+</b>Routes Covered</div><div><b>200+</b>Buses Available</div></div></div>
 </div>
-<footer><div class="wrap"><div class="fgrid">
-<div><b>SHAHZADA EXPRESS</b><br>Your Journey, Our Priority. Safe, comfortable and on-time travel.</div>
-<div><b>Quick Links</b><a href="#top">Home</a><a href="#routes">Routes</a><a href="#about">About</a><a href="#services">Services</a></div>
-<div><b>Support</b><a href="#support">Contact</a><a href="#checkbooking">Cancel Seat</a><a href="admin.html">Admin Panel</a></div>
-<div><b>Contact</b><br>0337-2312248<br>UAN: 0340-0111150<br>Karachi → Khan Bela 8:00 PM AC<br>Karachi → Khanpur 10:00 PM AC</div>
-</div><div style="text-align:center;margin-top:28px">Powered by LEGEND WARRAICH</div></div></footer>
+<footer><div class="wrap" style="text-align:center"><b>SHAHZADA EXPRESS</b><br>Online Ticket Booking<br>Support: 0337-2312248 • UAN: 0340-0111150<br>Powered by LEGEND WARRAICH</div></footer>
 <script src="bus.js"></script>
 <script src="cities.js"></script>
 <script>
