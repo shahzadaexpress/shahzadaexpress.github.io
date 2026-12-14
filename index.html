@@ -156,11 +156,12 @@ function pickRoute(el){
 if(window.BUS_IMG){document.getElementById('logoImg').src=window.BUS_IMG;document.querySelectorAll('.busbg').forEach(e=>e.style.backgroundImage='url('+window.BUS_IMG+')');
 document.querySelector('.hero').style.backgroundImage='linear-gradient(90deg,rgba(74,0,0,.92),rgba(139,10,10,.45)),url('+window.BUS_IMG+')';}
 document.querySelectorAll('[data-city]').forEach(el=>{if(window.CITY_IMG&&window.CITY_IMG[el.dataset.city])el.style.backgroundImage='url('+window.CITY_IMG[el.dataset.city]+')';});
-let myStars=5;
+let myStars=0;
 function drawStars(){document.getElementById('stars').innerHTML=[1,2,3,4,5].map(i=>'<span onclick="myStars='+i+';drawStars()">'+(i<=myStars?'⭐':'☆')+'</span>').join('');}
 drawStars();
 function pickCity(city){const sel=document.getElementById('route');for(const o of sel.options){if(o.text.includes(city)){sel.selectedIndex=o.index;break;}}}
 async function submitRating(){
+  if(!myStars){document.getElementById('rateMsg').textContent='❌ Please select stars first';return;}
   const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'rating',stars:myStars,name:document.getElementById('rateName').value,text:document.getElementById('rateText').value})});
   const d=await r.json();
   document.getElementById('rateMsg').textContent=d.ok?'✅ Thank you! Your rating is saved.':'❌ Something went wrong';
@@ -204,8 +205,7 @@ async function cancelBooking(){
   if(!confirm('Cancel your booking?'))return;
   const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'cancel',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
   const d=await r.json();
-  document.getElementById('checkMsg').innerHTML=d.ok?'✅ Booking <b>'+d.booking.code+'</b> cancelled. Your seats are now free. Cancel receipt is opening on WhatsApp.':'❌ Booking not found. Check code and mobile number.';
-  if(d.ok){const b=d.booking;const receipt='❌ SHAHZADA EXPRESS — Seat Cancel Receipt%0ACode: '+b.code+'%0ARoute: '+encodeURIComponent(b.route)+'%0ADate: '+b.date+'%0AName: '+encodeURIComponent(b.name)+'%0AMobile: '+encodeURIComponent(b.mobile)+'%0ASeats: '+b.seats.join(', ')+'%0APayment: '+encodeURIComponent(b.payment)+'%0AStatus: Cancelled';window.open('https://wa.me/923372312248?text='+receipt,'_blank');}
+  document.getElementById('checkMsg').innerHTML=d.ok?'✅ Booking <b>'+d.booking.code+'</b> cancelled. Your seats are now free. Cancel receipt will be sent to your WhatsApp number.':'❌ Booking not found. Check code and mobile number.';
   loadSeats();
 }
 function showPayNumber(){
@@ -230,17 +230,7 @@ async function book(){
   const d=await r.json();
   if(!d.ok){msgBox.textContent='❌ '+(d.error||'Booking failed');loadSeats();return;}
   const b=d.booking;
-  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+' — Receipt is opening on WhatsApp.';
-  const receipt='🧾 SHAHZADA EXPRESS — Booking Receipt%0A'+
-    'Code: '+b.code+'%0A'+
-    'Route: '+encodeURIComponent(b.route)+'%0A'+
-    'Date: '+b.date+'%0A'+
-    'Name: '+encodeURIComponent(b.name)+'%0A'+
-    'Mobile: '+encodeURIComponent(b.mobile)+'%0A'+
-    'Seats: '+b.seats.join(', ')+'%0A'+
-    'Payment: '+encodeURIComponent(b.payment)+(b.payment==='UPaisa'?' (0337-2312248)':'')+'%0A'+
-    'Status: '+b.status;
-  window.open('https://wa.me/'+WA+'?text='+receipt,'_blank');
+  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+' — Receipt will be sent to your WhatsApp number.';
   selectedSeats.clear(); loadSeats();
 }
 </script>
