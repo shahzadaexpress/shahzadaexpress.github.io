@@ -232,7 +232,7 @@ async function book(){
   if(!d.ok){msgBox.textContent='❌ '+(d.error||'Booking failed');loadSeats();return;}
   const b=d.booking;
   msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+' — Receipt is opening on WhatsApp.';
-  const receipt='✅ Your booking has been confirmed.%0A%0A🧾 SHAHZADA EXPRESS — Booking Receipt%0ACode: '+b.code+'%0ARoute: '+encodeURIComponent(b.route)+'%0ADate: '+b.date+'%0AName: '+encodeURIComponent(b.name)+'%0AMobile: '+encodeURIComponent(b.mobile)+'%0ASeats: '+b.seats.join(', ')+'%0APayment: '+encodeURIComponent(b.payment)+'%0AStatus: '+b.status;
+  const receipt='✅ Your booking is successfully confirmed.%0A%0A🧾 SHAHZADA EXPRESS — Booking Receipt%0ACode: '+b.code+'%0ARoute: '+encodeURIComponent(b.route)+'%0ADate: '+b.date+'%0AName: '+encodeURIComponent(b.name)+'%0AMobile: '+encodeURIComponent(b.mobile)+'%0ASeats: '+b.seats.join(', ')+'%0APayment: '+encodeURIComponent(b.payment)+'%0AStatus: '+b.status;
   window.open('https://wa.me/923372312248?text='+receipt,'_blank');
   selectedSeats.clear(); loadSeats();
 }
