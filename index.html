@@ -235,7 +235,7 @@ async function book(){
   const waLink='https://wa.me/923372312248?text='+receipt;
   const waBiz='intent://send?phone=923372312248&text='+receipt+'#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url='+encodeURIComponent(waLink)+';end';
   const waMsg='intent://send?phone=923372312248&text='+receipt+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(waLink)+';end';
-  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+'<br><br>Send receipt from:<br><small>WhatsApp Business na ho to Messenger wala button dabayein.</small><br><a class="btn" href="'+waMsg+'">WhatsApp Messenger</a> <a class="btn" href="'+waBiz+'">WhatsApp Business</a>';
+  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+'<br><br>Send receipt from:<br><a class="btn" href="'+waMsg+'">WhatsApp Messenger</a> <a class="btn" href="'+waBiz+'">WhatsApp Business</a>';
   selectedSeats.clear(); loadSeats();
 }
 </script>
