@@ -100,11 +100,13 @@ async function login(){
 function renderBookings(list){
   const box=document.getElementById('bookings');
   if(!list.length){box.textContent='No bookings yet.';return;}
-  box.innerHTML=list.map(b=>'<div style="border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px">'+
+  list=[...list].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  let lastDate='';
+  box.innerHTML=list.map(b=>{let head='';if(b.date!==lastDate){lastDate=b.date;const n=list.filter(x=>x.date===b.date).length;head='<h4 style="margin:14px 0 4px">📅 '+b.date+' — '+n+' booking'+(n>1?'s':'')+'</h4>';}return head+('<div style="border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px">'+
     '🧾 <b>'+b.code+'</b> — '+b.status+'<br>'+b.route+'<br>Date: '+b.date+' | Seats: '+b.seats.join(', ')+
     '<br>'+b.name+' | '+b.mobile+'<br>Payment: '+b.payment+
     '<br><button class="btn gray" onclick="setStatus(\''+b.code+'\',\'Confirmed\')">Confirm</button> '+
-    '<button class="btn red" onclick="setStatus(\''+b.code+'\',\'Cancelled\')">Cancel</button></div>').join('');
+     '<button class="btn red" onclick="setStatus(\''+b.code+'\',\'Cancelled\')">Cancel</button></div>');}).join('');
 }
 async function setStatus(code,status){
   const {data}=await api({action:'booking-status',password:PW,code,status});
