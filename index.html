@@ -231,9 +231,11 @@ async function book(){
   const d=await r.json();
   if(!d.ok){msgBox.textContent='❌ '+(d.error||'Booking failed');loadSeats();return;}
   const b=d.booking;
-  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+' — Receipt is opening on WhatsApp.';
   const receipt='✅ Your booking is successfully confirmed.%0A%0A🧾 SHAHZADA EXPRESS — Booking Receipt%0ACode: '+b.code+'%0ARoute: '+encodeURIComponent(b.route)+'%0ADate: '+b.date+'%0AName: '+encodeURIComponent(b.name)+'%0AMobile: '+encodeURIComponent(b.mobile)+'%0ASeats: '+b.seats.join(', ')+'%0APayment: '+encodeURIComponent(b.payment)+'%0AStatus: '+b.status;
-  window.open('https://wa.me/923372312248?text='+receipt,'_blank');
+  const waLink='https://wa.me/923372312248?text='+receipt;
+  const waBiz='intent://send?phone=923372312248&text='+receipt+'#Intent;scheme=whatsapp;package=com.whatsapp.w4b;S.browser_fallback_url='+encodeURIComponent(waLink)+';end';
+  const waMsg='intent://send?phone=923372312248&text='+receipt+'#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url='+encodeURIComponent(waLink)+';end';
+  msgBox.innerHTML='✅ Booking saved! Code: <b>'+b.code+'</b><br>Seats: '+b.seats.join(', ')+'<br><br>Send receipt from:<br><a class="btn" href="'+waMsg+'">WhatsApp Messenger</a> <a class="btn" href="'+waBiz+'">WhatsApp Business</a>';
   selectedSeats.clear(); loadSeats();
 }
 </script>
