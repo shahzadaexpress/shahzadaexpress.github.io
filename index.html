@@ -59,6 +59,7 @@ footer{background:#1f0000;color:#f3caca;padding:48px 0 30px;line-height:1.9;marg
 <div><label>𝗠𝗼𝗯𝗶𝗹𝗲 𝗡𝘂𝗺𝗯𝗲𝗿 (𝗢𝗻𝗹𝘆 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽)</label><input id="mobile" placeholder="03xx-xxxxxxx"></div>
 <div><label>𝗣𝗮𝘆𝗺𝗲𝗻𝘁</label><select id="payment" onchange="showPayNumber()"><option value="Cash at Terminal">𝗖𝗮𝘀𝗵 𝗮𝘁 𝗧𝗲𝗿𝗺𝗶𝗻𝗮𝗹</option><option value="JazzCash">𝗝𝗮𝘇𝘇𝗖𝗮𝘀𝗵</option><option value="EasyPaisa">𝗘𝗮𝘀𝘆𝗣𝗮𝗶𝘀𝗮</option><option value="UPaisa">𝗨𝗣𝗮𝗶𝘀𝗮</option></select></div>
 </div><div id="payNumber" style="margin-top:10px;font-weight:800"></div>
+<div id="dateSummary" style="margin-top:12px;line-height:1.9;font-weight:700"></div>
 <label>𝗦𝗲𝗹𝗲𝗰𝘁 𝗬𝗼𝘂𝗿 𝗦𝗲𝗮𝘁𝘀</label><div id="seatMap" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:340px;margin-top:10px"></div>
 <div style="margin-top:8px;font-size:14px">⬜ 𝗔𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲 &nbsp; 🟩 𝗦𝗲𝗹𝗲𝗰𝘁𝗲𝗱 &nbsp; 🟥 𝗕𝗼𝗼𝗸𝗲𝗱</div>
 <button class="btn" id="bookBtn" onclick="book()">𝗖𝗼𝗻𝗳𝗶𝗿𝗺 𝗕𝗼𝗼𝗸𝗶𝗻𝗴 & 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽 𝗥𝗲𝗰𝗲𝗶𝗽𝘁</button>
@@ -192,7 +193,15 @@ function drawSeats(){
     map.appendChild(b);
   }
 }
-document.getElementById('route').addEventListener('change',()=>{selectedSeats.clear();loadSeats();});
+document.getElementById('route').addEventListener('change',()=>{selectedSeats.clear();loadSeats();loadDateSummary();});
+async function loadDateSummary(){
+  const route=document.getElementById('route').value; const box=document.getElementById('dateSummary'); if(!route||!box)return;
+  let html='📅 Seats by Date:<br>';
+  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=d.toISOString().slice(0,10);
+    try{const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'seats',route,date:ds})});const j=await r.json();const booked=(j.taken||[]).length;html+='📅 '+ds+' — 🟥 Booked: '+booked+' | ⬜ Available: '+(21-booked)+'<br>';}catch(e){}
+  }
+  box.innerHTML=html;
+}
 document.getElementById('date').addEventListener('change',loadSeats);
 async function checkBooking(){
   const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',code:document.getElementById('checkCode').value,mobile:document.getElementById('checkMobile').value})});
@@ -216,7 +225,7 @@ function showPayNumber(){
   else if(v==='JazzCash'||v==='EasyPaisa')box.textContent='📱 '+v+' number will be shared on WhatsApp after booking.';
   else box.textContent='';
 }
-loadSettings().then(loadSeats);
+loadSettings().then(()=>{loadSeats();loadDateSummary();});
 async function book(){
   const route=document.getElementById('route').value;
   const date=document.getElementById('date').value;
