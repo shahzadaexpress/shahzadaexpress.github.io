@@ -197,7 +197,7 @@ document.getElementById('route').addEventListener('change',()=>{selectedSeats.cl
 async function loadDateSummary(){
   const route=document.getElementById('route').value; const box=document.getElementById('dateSummary'); if(!route||!box)return;
   let html='📅 Seats by Date:<br>';
-  for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=d.toISOString().slice(0,10);
+  for(let i=0;i<7;i++){const d=new Date(Date.now()+5*3600*1000);d.setUTCDate(d.getUTCDate()+i);const ds=d.toISOString().slice(0,10);
     try{const r=await fetch('https://alluring-manifestation-production-14be7e27.up.railway.app/api/shahzada',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'seats',route,date:ds})});const j=await r.json();const booked=(j.taken||[]).length;html+='📅 '+ds+' — 🟥 Booked: '+booked+' | ⬜ Available: '+(21-booked)+'<br>';}catch(e){}
   }
   box.innerHTML=html;
